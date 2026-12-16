@@ -1,0 +1,18 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Fear} & \multicolumn{2}{c}{Disgust} & \multicolumn{2}{c}{All seven classes}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+CLIP model & TP & FP & TP & FP & Accuracy (\%) & UAR (\%)\\
+\midrule
+\multicolumn{7}{l}{\bfseries Matched crops}\\
+Plain & 44 & 4 & 113 & 28 & 91.92 & 84.48\\
+Gray20 & 46 & 7 & 111 & 20 & 91.75 & 84.81\\
+Class-dependent gray & 46 & 9 & 114 & 21 & 92.50 & 85.24\\
+Training prior & 52 & 22 & 115 & 38 & 91.20 & 86.05\\
+\midrule
+\multicolumn{7}{l}{\bfseries Automatic selection}\\
+Plain & 44 & 4 & 112 & 32 & 91.26 & 83.69\\
+Decision offsets & 62 & 46 & 128 & 54 & 91.00 & 86.98\\
+Single student & 47 & 8 & 113 & 26 & 91.66 & 84.67\\
+\bottomrule
+\end{tabular*}

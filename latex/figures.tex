@@ -1,0 +1,64 @@
+\documentclass[a4paper,landscape,11pt]{article}
+\input{layout}
+\clearcaptionsetup{table}
+\hypersetup{pdftitle={\TitleText\space -- Figures}}
+\newcommand{\platepage}[5]{%
+\pdfbookmark[1]{Figure #1. #2}{sheet.#1}
+\fancyhead[L]{\small\textsc{RAF-DB}\enspace\textbar\enspace Figure #1}
+\fancyhead[R]{\small\itshape \ShortTitle}
+\fancyfoot[L]{\small\ReportAuthor}
+\fancyfoot[C]{\small F-\arabic{page}}
+\fancyfoot[R]{\small Report p.\,#5}
+\null\vfill
+\noindent\makebox[\linewidth][c]{\includegraphics[width=\linewidth,height=\dimexpr\textheight-95pt\relax,keepaspectratio]{figures/#3.pdf}}
+\par\vspace{11pt}
+\noindent\begin{minipage}{\linewidth}\linespread{1.15}\fontsize{12}{15}\selectfont
+\textbf{Figure #1.} #4\end{minipage}\par\vfill\null}
+\begin{document}
+\newgeometry{left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=15pt,headsep=10pt,footskip=28pt}
+\platepage{1}{Where the target annotation enters the experiment}{01}{\textbf{Where the target annotation enters the experiment.} The matched route uses the annotation to prepare crops. Both routes that predict boxes must select a region before seeing the test annotation.}{2}
+\clearpage
+\platepage{2}{Two ways to supply the same classifier with a crop}{02}{\textbf{Two ways to supply the same classifier with a crop.} The 0.40 threshold selects a box during preparation. The 0.50 threshold in Eq.~(1) determines joint credit on original photographs.}{5}
+\clearpage
+\platepage{3}{Localization and the credit given to correct labels}{04}{\textbf{Localization and the credit given to correct labels.} Panel a compares automatic YOLO11s with one-step YOLOv8n. Panel b partitions correct CLIP student predictions. Panel c includes all low-overlap boxes, even those with an incorrect expression.}{12}
+\clearpage
+\platepage{A1}{Training and test frequencies in official class order}{G01}{\textbf{Training and test frequencies in official class order.} The axes use different count scales. Fear is the smallest class in both splits.}{A-1}
+\clearpage
+\platepage{A2}{Inference size with fixed weights}{G02}{\textbf{Inference size with fixed weights.} All points use the same classifier trained at 640 pixels. The lines connect observed settings on the same 3,068 test images.}{A-3}
+\clearpage
+\platepage{A3}{The stride-four feature level across seeds}{G03}{\textbf{The stride-four feature level across seeds.} P2 also changed feature fusion and training assignments. Each difference applies to the complete modification.}{A-4}
+\clearpage
+\platepage{A4}{Paired changes at seed 0}{G04}{\textbf{Paired changes at seed 0.} The training recipe changed several settings together, so these pairs cannot identify the contribution of any one augmentation.}{A-6}
+\clearpage
+\platepage{A5}{Offset selection for the automatic plain ensemble}{G06}{\textbf{Offset selection for the automatic plain ensemble.} We added 2.25 and 0.75 to the log probabilities of fear and disgust. Only 92 of 1,000 validation resamples selected this pair again.}{A-7}
+\clearpage
+\platepage{A6}{Variation across nine test pairs}{G07}{\textbf{Variation across nine test pairs.} The ConvNeXt-T loss of four correct labels at seed 1 remains in the mean. The corresponding image resampling intervals appear in Table~B4.}{A-8}
+\clearpage
+\platepage{A7}{Three plain CLIP runs and their probability average}{G05}{\textbf{Three plain CLIP runs and their probability average.} Seed 2 led the individual models on validation. Probability averaging gave 32 more correct test labels than that selected run.}{A-9}
+\clearpage
+\platepage{A8}{Mean frame time over 30 repetitions}{06}{\textbf{Mean frame time over 30 repetitions.} The demonstration classified all detected faces. Accuracy experiments scored one designated target per photograph.}{A-11}
+\clearpage
+\platepage{B1}{Four validation examples chosen by outcome}{05}{\textbf{Four validation examples chosen by outcome.} The IoU values refer to the student. In (b) the class is correct and the box fails. In (c) the box qualifies and the class is wrong.}{B-3}
+\clearpage
+\platepage{B2}{Source windows for the four cases above}{S06}{\textbf{Source windows for the four cases in Figure~B1.} Shaded regions locate $304\times250$ pixel windows within validation mosaics. The archive lacks student box coordinates. No face images are reproduced.}{B-3}
+\clearpage
+\platepage{B3}{Confusion matrix for the CLIP student at seed 0}{S01}{\textbf{Confusion matrix for the CLIP student at seed 0.} Rows show the annotated expression and columns the prediction. Shading represents row percentages. The diagonal sums to 2,812 before the IoU requirement.}{B-4}
+\clearpage
+\platepage{B4}{Distillation during training and prediction at inference}{03}{\textbf{Distillation during training and prediction at inference.} Each teacher applies softmax after dividing its logits by two. We average the resulting probabilities. Only the student's parameters receive gradients.}{B-4}
+\clearpage
+\platepage{B5}{CLIP student at seed 0}{S02}{\textbf{CLIP student at seed 0.} The first validation maximum of 1,110/1,226 occurred at zero-based index 45 and tied at 46. Curves show raw values. The loss includes soft targets and has a different scale from supervised loss alone.}{B-4}
+\clearpage
+\platepage{B6}{Fixed ensembles and greedy selection}{S05}{\textbf{Fixed ensembles and greedy selection.} Each panel compares 26 fixed combinations with a greedy choice. Triangles mark test maxima. The second panel averages predictions for each original crop and its mirror.}{B-5}
+\clearpage
+\setlength{\paperwidth}{210mm}\setlength{\paperheight}{297mm}
+\newgeometry{layoutwidth=210mm,layoutheight=297mm,left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=15pt,headsep=10pt,footskip=28pt}\setlength{\headwidth}{\textwidth}
+\special{papersize=210mm,297mm}
+\platepage{B7}{Validation and test evaluations by protocol}{07}{\textbf{Validation and test evaluations by protocol.} Panels (a) and (b) show 190 validation and 207 test records. Panel (c) enlarges 199 of the test points. Six early crop settings share two positions. Multiple evaluations use the same photographs and weights.}{B-5}
+\clearpage
+\setlength{\paperwidth}{297mm}\setlength{\paperheight}{210mm}
+\newgeometry{layoutwidth=297mm,layoutheight=210mm,left=21mm,right=21mm,top=21mm,bottom=21mm,headheight=15pt,headsep=10pt,footskip=28pt}\setlength{\headwidth}{\textwidth}
+\special{papersize=297mm,210mm}
+\platepage{C1}{One-step RAF-DB training}{S03}{\textbf{One-step RAF-DB training.} The fully initialized YOLOv8n checkpoint matched epoch 51, at which validation mAP50 was 0.82978 and mAP50--95 was 0.68440. DFL denotes distribution focal loss.}{C-4}
+\clearpage
+\platepage{C2}{WIDER FACE training for the shared detector}{S04}{\textbf{WIDER FACE training for the shared detector.} At epoch 207, mAP50--95 reached 0.36964. Both figures show raw metrics in blue and Gaussian smoothing with a standard deviation of three epochs in orange. Selection used raw values.}{C-4}
+\end{document}

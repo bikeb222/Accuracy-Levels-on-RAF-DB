@@ -1,0 +1,30 @@
+{\raggedright\bfseries WIDER FACE $\cdot$ Validation mAP at IoU 0.50\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Detector & Seed & Log range & Peak epochs & Peak mAP & Saved & Saved mAP & Used\\
+\midrule
+YOLO11m & 0 & 1--123 & 123 & 0.77470 & 122 & 0.77345 & No\\
+YOLOv8m & 0 & 1--300 & 221 & 0.76607 & 270 & 0.76430 & No\\
+YOLO11s & 0 & 1--300 & 296 & 0.75094 & 296 & 0.75094 & No\\
+YOLOv8s & 0 & 1--300 & 233 & 0.74573 & 258 & 0.74269 & No\\
+YOLO11n & 0 & 1--245 & 185, 186 & 0.70118 & 145 & 0.69878 & No\\
+YOLOv8n & 0 & 1--300 & 204, 209 & 0.69757 & 207 & 0.69746 & Yes\\
+YOLO11n (partial) & 0 & 35--100 & 99 & 0.66471 & 100 & 0.66470 & No\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries RAF-DB $\cdot$ Matched crops, 224 px\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Classifier & Seed & Log range & Saved & Summary & Val. \% & Test n & Test \% & UAR \%\\
+\midrule
+YOLOv8n & 0 & 1--105 & 55 & 55 & 82.63 & 2,525 & 82.30 & 72.58\\
+YOLOv8n & 1 & 1--129 & 79 & 79 & 82.54 & 2,560 & 83.44 & 74.38\\
+YOLOv8n & 2 & 1--152 & 103 & 102 & 82.87 & 2,597 & 84.65 & 75.28\\
+YOLOv8s & 0 & 1--125 & 75 & 75 & 83.85 & 2,581 & 84.13 & 74.90\\
+YOLO11n & 0 & 1--135 & 131 & 85 & 83.36 & 2,604 & 84.88 & 76.20\\
+YOLO11s & 0 & 1--155 & 117 & 91 & 84.91 & 2,639 & 86.02 & 77.22\\
+YOLO11s & 1 & 1--182 & 132 & 132 & 84.75 & 2,668 & 86.96 & 79.21\\
+YOLO11s & 2 & 1--226 & 184 & 176 & 84.50 & 2,668 & 86.96 & 78.36\\
+YOLO11m & 0 & 1--141 & 91 & 91 & 84.58 & 2,675 & 87.19 & 79.06\\
+EfficientFace & 0 & 0--98 & 78 & --- & 78.55 & 2,410 & 78.55 & 67.32\\
+MobileNetV3-S & 0 & 0--58 & 38 & --- & 77.98 & 2,438 & 79.47 & 67.23\\
+MobileNetV3-L & 0 & 0--45 & 25 & --- & 80.10 & 2,515 & 81.98 & 73.80\\
+\bottomrule\end{tabular*}

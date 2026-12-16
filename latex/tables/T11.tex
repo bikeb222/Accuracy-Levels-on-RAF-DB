@@ -1,0 +1,33 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}\toprule
+Classifier & Rule & Conf. & Margin & Val. \% & Label & Acc. \% & UAR \% & Joint & Joint \% & Ref. \%\\
+\midrule
+YOLOv8n s0 & Product & 0.05 & 0.10 & 82.46 & 2,576 & 83.96 & 73.79 & 2,490 & 81.16 & 85.07\\
+YOLOv8n s1 & Area & 0.05 & 0.10 & 83.03 & 2,600 & 84.75 & 75.55 & 2,511 & 81.84 & 85.76\\
+YOLOv8n s2 & Product & 0.05 & 0.10 & 83.52 & 2,631 & 85.76 & 77.07 & 2,541 & 82.82 & 85.50\\
+YOLOv8s s0 & Area & 0.25 & 0.10 & 84.99 & 2,618 & 85.33 & 76.79 & 2,526 & 82.33 & 85.82\\
+YOLO11n s0 & Product & 0.05 & 0.10 & 84.75 & 2,636 & 85.92 & 76.95 & 2,546 & 82.99 & 85.98\\
+YOLO11s s0 & Product & 0.05 & 0.10 & 85.64 & 2,658 & 86.64 & 78.07 & 2,569 & 83.74 & 87.26\\
+Plain CLIP s2 & Area & 0.05 & 0.20 & 89.80 & 2,773 & 90.38 & 82.87 & 2,670 & 87.03 & 91.07\\
+Plain CLIP ×3 & Area & 0.25 & 0.20 & 90.05 & 2,800 & 91.26 & 83.69 & 2,691 & 87.71 & 91.98\\
+Gray20 CLIP ×3 & Area & 0.25 & 0.20 & 90.70 & 2,800 & 91.26 & 84.24 & 2,694 & 87.81 & 91.85\\
+Prior CLIP ×3 & Product & 0.05 & 0.20 & 90.13 & 2,783 & 90.71 & 85.30 & 2,686 & 87.55 & 91.20\\
+MobileNetV3-L KD s2 & Product & 0.05 & 0.10 & 85.07 & 2,644 & 86.18 & 74.92 & 2,555 & 83.28 & 86.28\\
+ConvNeXt-T KD s2 & Product & 0.05 & 0.10 & 89.15 & 2,758 & 89.90 & 82.35 & 2,668 & 86.96 & 90.48\\
+CLIP KD s0 & Product & 0.05 & 0.20 & 89.97 & 2,812 & 91.66 & 84.67 & 2,711 & 88.36 & 91.95\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries B minus A $\cdot$ A. One-step YOLOv8n full (Table A5)    B. Automatic YOLO11s s0\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Endpoint & A & B & A only & B only & $\Delta$ n & $\Delta$ pp & 95\% interval (pp)\\
+\midrule
+Label & 2,613 & 2,658 & 192 & 237 & +45 & +1.47 & +0.16 to +2.80\\
+Joint & 2,608 & 2,569 & 264 & 225 & $-$39 & $-$1.27 & $-$2.67 to +0.13\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries B minus A $\cdot$ A. Gray20 CLIP ×3 teacher    B. CLIP KD s0 student\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Endpoint & A & B & A only & B only & $\Delta$ n & $\Delta$ pp & 95\% interval (pp)\\
+\midrule
+Label & 2,800 & 2,812 & 38 & 50 & +12 & +0.39 & $-$0.23 to +0.98\\
+Joint & 2,694 & 2,711 & 39 & 56 & +17 & +0.55 & $-$0.07 to +1.17\\
+\bottomrule\end{tabular*}

@@ -1,0 +1,29 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Model & Recipe & Weights & px & Seeds & Acc. \% & SD (pp) & UAR \% & SD (pp)\\
+\midrule
+EfficientFace & Basic & 1k & 224 & 1 & 78.55 & --- & 67.32 & ---\\
+EfficientFace & Enhanced & 1k & 224 & 1 & 83.02 & --- & 73.42 & ---\\
+MobileNetV3-S & Basic & 1k & 224 & 1 & 79.47 & --- & 67.23 & ---\\
+MobileNetV3-S & Enhanced & 1k & 224 & 1 & 81.65 & --- & 70.58 & ---\\
+MobileNetV3-L & Basic & 1k & 224 & 1 & 81.98 & --- & 73.80 & ---\\
+MobileNetV3-L & Enhanced & 1k & 224 & 3 & 85.00 & 0.33 & 75.15 & 0.99\\
+EfficientNet-B0 & Enhanced & 1k & 224 & 1 & 84.71 & --- & 73.50 & ---\\
+ResNet-50 & Fine-tune & 1k & 224 & 3 & 86.54 & 0.69 & 77.58 & 1.19\\
+ConvNeXt-T & Fine-tune & 1k & 224 & 3 & 87.55 & 0.68 & 78.77 & 0.87\\
+ConvNeXt-T & Fine-tune & 22k to 1k & 224 & 3 & 88.79 & 0.09 & 80.91 & 0.58\\
+ConvNeXt-S & Fine-tune & 1k & 224 & 1 & 88.43 & --- & 79.70 & ---\\
+ConvNeXt-S & Fine-tune & 22k to 1k & 224 & 3 & 88.66 & 0.29 & 81.34 & 0.64\\
+ConvNeXt-B & Fine-tune & 22k to 1k & 224 & 3 & 89.45 & 0.44 & 82.83 & 0.34\\
+ConvNeXt-T & Fine-tune & 22k to 1k & 320 & 2 & 88.93 & 0.12 & 81.96 & 0.23\\
+ViT-B/16 & Fine-tune & CLIP & 224 & 3 & 90.15 & 0.72 & 82.56 & 0.76\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries ConvNeXt-T, 22k to 1k $\cdot$ Correct labels after resizing the same saved crops\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Split & Seed & 224 px & 320 px & Change & Change (pp)\\
+\midrule
+Validation & 0 & 1,068 & 1,081 & +13 & +1.06\\
+Validation & 1 & 1,065 & 1,065 & 0 & 0.00\\
+Test & 0 & 2,726 & 2,726 & 0 & 0.00\\
+Test & 1 & 2,725 & 2,731 & +6 & +0.20\\
+\bottomrule\end{tabular*}

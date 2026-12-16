@@ -1,0 +1,13 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Change of input} & \multicolumn{4}{c}{Scoring on originals}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-8}
+System & Crop & Lost & Gained & Label & Low IoU & No box & Joint\\
+\midrule
+One-step YOLOv8n & --- & --- & --- & 2,613 & 5 & 0 & 2,608\\
+YOLO11s & 2,639 & 97 & 116 & 2,658 & 86 & 3 & 2,569\\
+\midrule
+Gray20 teachers & 2,815 & 31 & 16 & 2,800 & 91 & 15 & 2,694\\
+CLIP student & 2,825 & 26 & 13 & 2,812 & 93 & 8 & 2,711\\
+\bottomrule
+\end{tabular*}

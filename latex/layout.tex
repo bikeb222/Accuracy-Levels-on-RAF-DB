@@ -1,0 +1,60 @@
+% Monochrome course report using the formal article layout, 158 mm text width.
+\usepackage[left=26mm,right=26mm,top=26mm,bottom=26mm,headheight=15pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,xcolor,caption,fancyhdr,titlesec}
+\usepackage{fontspec,unicode-math}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf,Ligatures=TeX]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf,ItalicFont=texgyreheros-italic.otf,BoldItalicFont=texgyreheros-bolditalic.otf,Scale=MatchLowercase]
+\setmathfont{texgyretermes-math.otf}
+\setmonofont{lmmono10-regular.otf}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[unicode,pdfversion=1.7]{hyperref}
+\definecolor{slate}{gray}{0.22}
+\newcommand{\TitleText}{Facial expression recognition on RAF-DB when the system must locate the target face}
+\newcommand{\TitleLines}{Facial expression recognition on RAF-DB\\[2pt]when the system must locate the target face}
+\newcommand{\ShortTitle}{Facial expression recognition and target localization}
+\newcommand*{\ReportAuthor}{Guowei Zhao}
+\newcommand*{\ReportProfessor}{Erik K. Grimmelmann}
+\newcommand*{\paperbyline}{\textit{Author}\enspace\ReportAuthor\qquad\textit{Professor}\enspace\ReportProfessor}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdfauthor={\ReportAuthor},
+ bookmarksnumbered=true,pdfdisplaydoctitle=true,pdftitle={\TitleText},
+ pdfsubject={Target localization and recognition of annotated facial expressions},
+ pdfkeywords={RAF-DB, facial expression recognition, localization, knowledge distillation}}
+\urlstyle{same}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textsc{RAF-DB}}
+\fancyhead[R]{\small\color{slate}\itshape\ShortTitle}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\linespread{1.15}\fontsize{14}{17}\selectfont\bfseries}{\thesection}{.65em}{}
+\titleformat{\subsection}{\linespread{1.15}\fontsize{12}{15}\selectfont\bfseries}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{18pt plus 3pt minus 3pt}{7pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{4pt}
+\captionsetup{font={small,stretch=1.06},labelfont=bf,labelsep=period,singlelinecheck=false,skip=6pt,hypcap=false}
+\captionsetup[table]{position=above}
+\newcommand{\ArticleHeading}[1]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}}
+\newcommand{\lead}[1]{\par\addvspace{5pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\tabref}[1]{Table~\ref{tab:#1}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\figwidth}{1}
+\newcommand{\chart}[2]{\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\linespread{1}\selectfont\centering\includegraphics[width=\figwidth\linewidth]{figures/#1.pdf}
+\captionof{figure}{#2}\label{fig:#1}\end{minipage}\par\addvspace{12pt}}
+\newcommand{\tblstretch}{1.36}
+\newcommand{\tbl}[3][10.5]{\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\linespread{1}\selectfont\captionof{table}{#3}\label{tab:#2}
+\centering\fontsize{#1}{12.4}\selectfont\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{\tblstretch}
+\input{tables/#2}\end{minipage}\par\addvspace{12pt}}
+\newcommand{\note}[1]{\par\noindent{\linespread{1}\fontsize{10.5}{13}\selectfont #1\par}}
+\renewcommand{\bibsection}{\ArticleHeading{References}}
+\renewcommand{\bibfont}{\normalsize\raggedright\interlinepenalty=10000}
+\setlength{\bibsep}{7pt}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+% The 11 pt article class uses a 13.6 pt baseline. Double spacing uses 22 pt.
+\newcommand{\bodyspacing}{\linespread{1.618}\normalsize\selectfont}
+\newcommand{\compact}{\linespread{1.15}\normalsize\selectfont}

@@ -1,0 +1,140 @@
+% Compact tables and figure notes. The report and references precede Appendix A.
+\appendix
+\renewcommand{\tblstretch}{1.16}
+\newcommand{\apart}[2]{\clearpage
+\renewcommand{\ShortTitle}{Appendix #1\enspace$\cdot$\enspace #2}
+\setcounter{page}{1}\renewcommand{\thepage}{#1-\arabic{page}}
+\setcounter{table}{0}\setcounter{figure}{0}
+\renewcommand{\thetable}{#1\arabic{table}}\renewcommand{\thefigure}{#1\arabic{figure}}
+\renewcommand{\theHtable}{#1.\arabic{table}}\renewcommand{\theHfigure}{#1.\arabic{figure}}
+\section{#2}}
+\newcommand{\topic}[1]{\newpage\subsection{#1}}
+\newcommand{\detail}[2]{\par\addvspace{6pt}\note{\textbf{#1.} #2}}
+\apart{A}{Experimental results}
+\noindent Tables~\ref{tab:T01}--\ref{tab:T03} describe the photographs, scoring rules and training records. Tables~\ref{tab:T04}--\ref{tab:T09} follow the seven experiments. Tables~\ref{tab:T10}--\ref{tab:T12} compare selected models, automatic systems and runtime. Appendix~B gives paired outcomes and error analyses. Appendix~C lists all 77 training records.
+
+\tbl[10]{T01}{Photographs by split and expression. Gray counts a subset of each split. Test color is the complement of Test gray.}
+\detail{Grayscale flag}{The flag includes grayscale modes and RGB thumbnails up to $96\times96$ pixels where the mean absolute differences between red and green and between green and blue sum to less than four. The flag describes the original photograph and may differ from the crop.}
+\chart{G01}{\textbf{Training and test frequencies in official class order.} The axes use different count scales. Fear is the smallest class in both splits.}
+\detail{Split reconstruction}{The 15,339 filenames were distinct. A single pseudorandom stream shuffled each class in order of first appearance. We held out $\max(1,\mathrm{round}(0.1n_c))$ observations per class. Rounding ties to even put 70 of 705 anger images into validation.}
+
+\topic{Target access and training records}
+\tbl[9.6]{T02}{How each protocol uses the target box. The target column refers to evaluation inputs. Training may use annotations even when inference has no access to them.}
+\detail{Measures}{Label includes accuracy and UAR. A joint hit requires a correct class and a selected box with IoU at least 0.50. Mean average precision (mAP) summarizes detections across confidence levels.}
+\tbl[10]{T03}{Training history by experiment. D1--D7 correspond to Sections 3.1--3.7. Matched counts classifiers trained on saved target-assisted crops. The seed column lists all values used for that experiment.}
+\detail{Evaluation records}{The 190 validation and 207 test records include 17 early test-only evaluations. Varying input size, combining models and changing decision rules can produce multiple evaluations from the same weights.}
+
+\topic{Whole-image and early crop baselines}
+\tbl[10]{T04}{All 17 early test requests. Saved gives the checkpoint index. Sizes are requested pixels. The crop checkpoint records 128 pixels for both input and resize despite a request for 100.}
+\detail{Duplicate files}{Rows marked A share one byte-identical prediction file and rows marked B share another. These records cannot establish which requested transforms ran. EfficientFace used annotated crops and averaged logits across views when flips were enabled.}
+\chart{G02}{\textbf{Inference size with fixed weights.} All points use the same classifier trained at 640 pixels. The lines connect observed settings on the same 3,068 test images.}
+
+\topic{One-step detection}
+\tbl[9.4]{T05}{Eight YOLOv8n detectors at 640 pixels. M is the parameter count in millions. Miss counts images without an accepted box. Label and Joint give test counts. The lower block summarizes changes across the three backbone pairs.}
+\detail{Initialization}{Full loaded every compatible pretrained tensor. Legacy used corrected class names. An earlier rectangular evaluation of Legacy gave 2,539 correct labels. We excluded a separate run with oversized training boxes.}
+\chart{G03}{\textbf{The stride-four feature level across seeds.} P2 also changed feature fusion and training assignments. Each difference applies to the complete modification.}
+\detail{Cutoff and checkpoint}{The highest tied confidence cutoff was 0.25. Lower settings of 0.001, 0.01, 0.05 and 0.10 tied on validation accuracy and UAR. Accuracy fell at 0.50. The retained checkpoint maximized mAP over IoU thresholds from 0.50 to 0.95. For standard seed 2 the checkpoint matched epoch 69, one epoch after the weighted summary peak.}
+
+\topic{Face detector and crop classifiers}
+\tbl[10]{T06}{Seven WIDER FACE histories and twelve RAF-DB classifiers. The upper block reports detection mAP as a fraction. The lower block gives validation and test label accuracy, correct test counts and test UAR.}
+\detail{Checkpoint selection}{Saved denotes the log index matching the retained weights. YOLO classifiers maximized mean top-1 and top-5 accuracy, keeping the last tied peak. Summary gives the first top-1 maximum. Four summaries differ from the saved checkpoints. The three other classifiers used the first validation accuracy maximum.}
+\detail{Geometry}{For a detected rectangle of width $w$ and height $h$ we centered a square of side $(1+2m)\max(w,h)$, shifted it inside the image, clipped excess and rounded the corners. Matched inputs used $m=0.20$, bilinear resizing and JPEG quality 95. Automatic crops passed directly to the classifier in memory.}
+\detail{Image preparation}{The one-step path shortened long edges above 640 pixels using Lanczos resampling, saved JPEGs at quality 95 and used square padding. The automatic path read source images and scored boxes in their original coordinates. The original crop preparation manifest and the WIDER FACE release details were unavailable.}
+
+\topic{Recipe, initialization and resolution}
+\tbl[10]{T07}{Training on matched crops. Each row averages the indicated number of seeds. SD is in percentage points. A dash denotes a single seed. The lower block pairs the two available resizing runs.}
+\detail{Reading the averages}{The enhanced MobileNetV3-L row averages three runs. The seed-0 paired comparison in \tabref{training} uses 84.88\% accuracy and 74.06\% UAR. The 320-pixel trials enlarge crops already stored at 224 pixels.}
+\chart{G04}{\textbf{Paired changes at seed 0.} The training recipe changed several settings together, so these pairs cannot identify the contribution of any one augmentation.}
+
+\topic{Recognition of fear and disgust}
+\renewcommand{\tblstretch}{1.05}
+\tbl[9.6]{T08}{Class errors and changes in correct counts. Precision divides TP by all calls of that class. Recall divides TP by its true count $n$. Top error gives the most frequent wrong prediction and its count. Accuracy and UAR include all seven classes.}
+\detail{Training changes}{Class gray used probability $(g_*-g_c)/(1-g_c)$ for the training grayscale share $g_c$ and maximum $g_*=0.4980$. Prior added log frequencies to training logits and used raw logits at inference.}
+\renewcommand{\figwidth}{.88}
+\chart{G06}{\textbf{Offset selection for the automatic plain ensemble.} We added 2.25 and 0.75 to the log probabilities of fear and disgust. Only 92 of 1,000 validation resamples selected this pair again.}
+
+\topic{Paired distillation results}
+\tbl[9.7]{T09}{Control and distilled counts by family and seed. Each block of four columns gives the control, student, difference in correct labels and difference in percentage points. All nine pairs share the same three teachers.}
+\detail{Controls}{The three individual Gray20 teachers were also the CLIP controls. ConvNeXt-T used ImageNet-22k weights tuned on 1k. MobileNetV3-L used its enhanced recipe. The latter two families kept their own recipes without additional grayscale conversion.}
+\renewcommand{\figwidth}{.89}
+\chart{G07}{\textbf{Variation across nine test pairs.} The ConvNeXt-T loss of four correct labels at seed 1 remains in the mean. The corresponding image resampling intervals appear in \tabref{histogram}.}
+
+\renewcommand{\figwidth}{1}
+\renewcommand{\tblstretch}{1.16}
+\topic{Representative results across the seven experiments}
+\tbl[10]{T10}{Thirteen selected configurations. M counts millions of parameters for the expression detector in row 2 and for the classifier members elsewhere. The crop detector is excluded. The suffix s identifies a seed and $\times k$ denotes $k$ models.}
+\detail{Comparison groups}{The whole-image sweep has no corresponding validation result. Rows 3--13 use matched crops. The automatic comparison in \tabref{T11} has different membership. A classifier can be linked across tables by seed or by ensemble members.}
+\chart{G05}{\textbf{Three plain CLIP runs and their probability average.} Seed 2 led the individual models on validation. Probability averaging gave 32 more correct test labels than that selected run.}
+\detail{Visual transfer}{Each image supplied 196 patch tokens and one class token. The 12 transformer blocks used width 768 and 12 attention heads. The seven-class head received the projected class token. No text prompts were used.}
+
+\topic{Automatic selection on original photographs}
+\tbl[9.4]{T11}{Selected settings and outcomes for all 13 automatic systems. Label and Joint count test successes. Val.\ is validation label accuracy. Ref.\ uses the annotated box at the selected margin as a separate assisted comparison. The two lower blocks use the same 3,068 test images.}
+\detail{Settings}{Each classifier used the same YOLOv8n detector. We ranked by confidence, area or their product, then tried cutoffs 0.05, 0.10 and 0.25 and margins 0.10, 0.20 and 0.30 per side. The first remaining tie after label accuracy and UAR determined the selected setting. The offset experiment in \tabref{T08} was separate.}
+\detail{Ties and input choice}{Four teacher settings tied on both validation criteria with 1,070, 1,074, 1,073 and 1,070 joint hits in search order. Applying the teachers' chosen setting to both systems left the student seven joint hits behind. Using the student's setting left it eight behind.}
+\detail{Paired differences}{A only and B only count successes unique to each system. The paired percentile intervals hold systems fixed. The first comparison was selected after looking at the outcomes. See \tabref{pairs} for all four cells and exact tests.}
+
+\topic{Frame processing and classifier timing}
+\tbl{T12}{Full-frame means and classifier-only medians. Extra ms and Ratio compare the three-face mosaic with the single photograph. The lower block uses random tensors. ORT denotes ONNX Runtime.}
+\detail{Timing protocol}{Frame means follow three warm-ups per fixed input. Classifier medians follow 20 warm-ups and cover 100 CPU or 200 CUDA repetitions per batch size. Comparing these blocks by subtraction would mix inputs, inference engines and summary statistics.}
+\renewcommand{\figwidth}{.95}
+\chart{06}{\textbf{Mean frame time over 30 repetitions.} The demonstration classified all detected faces. Accuracy experiments scored one designated target per photograph.}
+
+\renewcommand{\figwidth}{1}
+\apart{B}{Paired results and error analysis}
+\tbl[10]{orders}{Ranking changes against eight one-step detectors per row. Rev.\ counts opposite signs, Same counts strict agreement and Tie counts equality on either measure. Both rev.\ counts pairs reversing on both splits.}
+\tbl[10]{transitions}{Matched and automatic predictions on 3,068 test images. Net is Gained minus Lost. Adding Net to Crop gives Auto. Removed counts correct predictions on low-overlap or missing boxes. Subtracting Removed from Auto gives Joint.}
+\detail{Scope}{Of the 43 test reversals, 30 reversed on validation, 12 agreed in order and one tied. The same eight one-step detectors recur in each row. These comparisons share photographs, models and selection decisions.}
+
+\topic{Paired uncertainty and localization strata}
+\tbl[10]{pairs}{Paired outcomes and 95\% intervals in percentage points. Differences are B minus A. YOLO compares one-step YOLOv8n (A) with automatic YOLO11s (B). Automatic and Matched compare Gray20 teachers (A) with the CLIP student (B). Student input compares matched (A) with automatic (B) labels.}
+\detail{Resampling}{For counts $b$ successful only for A and $c$ successful only for B, we drew 3,068 observations from $-1, +1, 0$ with probabilities $b/N,c/N,1-(b+c)/N$. Each replicate gives 100 times the mean. Exact $p$ values double the smaller binomial tail for $b+c$ trials with probability 0.5, capped at one.}
+\tbl[10]{histogram}{Distillation gains summed across three fixed seeds per image. Each photograph contributes once to the columns from $-3$ to $+3$. The average divides the total by $3N$ and multiplies by 100. Intervals resample images and leave all fitted weights unchanged.}
+\tbl[10]{strata}{Teacher and student outcomes by box eligibility. The systems used their own validation settings. Net joint subtracts teacher from student. Even when both boxes qualify, the crops may differ.}
+
+\topic{Candidate counts and examples}
+\tbl[10]{candidates}{One-step YOLOv8n (A) and automatic YOLO11s (B). Low counts B's low-overlap boxes. Selected counts qualifying selections by B. Scan counts images with any qualifying box in an earlier scan. Scan only counts additional images qualifying there.}
+\detail{Earlier scan}{With clipped, normalized targets, the best IoU for the 106 extra cases ranged from 0.6322 to 0.9541 (median 0.8657). The two records can differ in coordinates or candidates.}
+\renewcommand{\figwidth}{.87}
+\chart{05}{\textbf{Four validation examples chosen by outcome.} The IoU values refer to the student. In (b) the class is correct and the box fails. In (c) the box qualifies and the class is wrong.}
+\chart{S06}{\textbf{Source windows for the four cases above.} Shaded regions locate $304\times250$ pixel windows within validation mosaics. The archive lacks student box coordinates. No face images are reproduced.}
+
+\renewcommand{\figwidth}{1}
+\topic{Class errors after automatic selection}
+\chart{S01}{\textbf{Confusion matrix for the CLIP student at seed 0.} Rows show the annotated expression and columns the prediction. Shading represents row percentages. The diagonal sums to 2,812 before the IoU requirement.}
+\detail{Source groups}{The automatic student recognized 30/34 grayscale and 17/40 color fear targets. Removing the consecutive identifiers 2267--2294 left just six grayscale examples, four correct. The automatic plain ensemble recognized 26/28 in that block and 5/6 outside it. A shared identity cannot be inferred from consecutive filenames.}
+\detail{Within-image conversion}{For the same 40 color fear crops, conversion changed correct predictions from 13 to 19 for the plain ensemble, 16 to 18 for Gray20 and 17 to 13 for class-dependent training. False fear predictions on the 2,581 remaining color crops changed from 3 to 11, 7 to 8 and 8 to 6, respectively. These trials used matched crops.}
+\detail{Validation selection}{The grayscale training rule required higher mean UAR with at most 0.30~pp loss of accuracy. Gray20 and class-dependent training each gained 0.27~pp in mean test accuracy, with gains in one and two seeds, respectively. Logit adjustment increased mean test UAR from 82.56\% to 84.48\%.}
+\detail{Decision offsets}{For the automatic plain ensemble we tested offsets from 0 to 3 in steps of 0.25 for each of fear and disgust. Feasible pairs ranked by UAR, accuracy, smaller offset sum and search order. Validation correct labels rose from 1,104 to 1,105. On test the 42 extra false fear calls and the 42 lost correct answers across five classes overlap only partly.}
+
+\topic{Teacher supervision and checkpoint selection}
+\chart{03}{\textbf{Distillation during training and prediction at inference.} Each teacher applies softmax after dividing its logits by two. We average the resulting probabilities. Only the student's parameters receive gradients.}
+\chart{S02}{\textbf{CLIP student at seed 0.} The first validation maximum of 1,110/1,226 occurred at zero-based index 45 and tied at 46. Curves show raw values. The loss includes soft targets and has a different scale from supervised loss alone.}
+
+\topic{Ensemble selection and the full evaluation set}
+\chart{S05}{\textbf{Fixed ensembles and greedy selection.} Each panel compares 26 fixed combinations with a greedy choice. Triangles mark test maxima. The second panel averages predictions for each original crop and its mirror.}
+\detail{Search space}{Each flip mode evaluated 57 individual classifiers, 26 fixed ensembles and one greedy ensemble. We ranked by validation accuracy and then UAR. The greedy search added one vote per round. A repeated choice increased that model's weight. Exact ties favored the first candidate in file order.}
+\detail{Without flips}{The selected votes were CLIP KD seed 0, Gray20 CLIP seed 2, ConvNeXt-T at 320 pixels seed 0 and prior-adjusted CLIP seed 2. Validation accuracy reached 1,122/1,226 and test accuracy reached 2,821/3,068. The four-model combination had no automatic evaluation.}
+\detail{With flips}{The greedy pair combined CLIP KD seed 0 with plain CLIP seed 1. It gave 1,113 correct validation labels and 91.59\% test accuracy. Two fixed ensembles tied at 92.08\% on test.}
+\detail{Across all experiments}{On matched crops the class-dependent grayscale ensemble reached the highest test label accuracy (92.50\%, UAR 85.24\%). With automatic selection the plain CLIP ensemble with offsets attained the highest UAR (86.98\%, accuracy 91.00\%). These retrospective maxima use different input conditions. Neither axis in \figref{07} measures localization.}
+
+\topic{Accuracy and class recall across 397 evaluations}
+\chart{07}{\textbf{Validation and test evaluations by protocol.} Panels (a) and (b) show 190 validation and 207 test records. Panel (c) enlarges 199 of the test points. Six early crop settings share two positions. Multiple evaluations use the same photographs and weights.}
+
+\apart{C}{Training records and implementation}
+\tbl[9.4]{runs1}{Early classifiers, expression detectors and initial crop experiments. The columns give the requested input size, batch, epoch limit, recorded indices, observed rows and index matching the saved checkpoint. The invalid box run contributes no recognition score.}
+\detail{Early training}{Both EfficientFace stages used AdamW with weight decay 0.0001, seed 42 and class weights $11{,}045/(7n_{c,\mathrm{train}})$. The continuation started from the initial best weights with a fresh optimizer. Learning rates were 0.001 and 0.0002, label smoothing 0.05 and 0.02, and patience 8 and 10 epochs.}
+\detail{One-step controls}{The seven new runs used flip probability 0.5, scale 0.5, translation 0.1 and no mosaic augmentation. Six have direct checks of shared backbone tensors. The legacy run used corrected label names.}
+
+\topic{Crop classifiers and convolutional controls}
+\tbl[9.4]{runs2}{Remaining YOLO classifiers and convolutional runs. The suffix s and a digit identify the seed. In D4, cnxt denotes Tiny, cnxts Small and cnxtb Base. The 22k marker denotes ImageNet-22k weights tuned on ImageNet-1k.}
+\detail{Schedules}{The basic classifiers used peak learning rate 0.001, three warm-up epochs and patience 20. Enhanced lightweight models used 0.0007 and larger convolutional models 0.0002, with five warm-up epochs and patience 30. AdamW used weight decay 0.05 with exclusions for parameters of dimension at most one and for class and position embeddings.}
+\detail{Mixing}{Enhanced training left half the batches unmixed, with probability 0.25 each for mixup and CutMix. Draws followed $\mathrm{Beta}(0.2,0.2)$ and $\mathrm{Beta}(1,1)$, respectively. Label smoothing was 0.10. Enhanced runs used exponential weight averaging.}
+
+\topic{Visual transfer, training interventions and students}
+\tbl[9.4]{runs3}{Remaining convolutional classifiers, CLIP and all students. The 48 non-YOLO matched classifiers use zero-based indices. Gray20, graybal and la indicate constant conversion, class-dependent conversion and training logit adjustment.}
+\detail{Visual encoder}{CLIP used a peak rate of 0.00015, three warm-up epochs and patience 15. Rates decreased by a factor of 0.75 per layer toward the input. The gradient norm limit was 1.0. All teachers received the same augmented image as the student with model-specific channel normalization.}
+\detail{Reconciliation}{The register contains 7,460 logged epochs. Of 48 first validation maxima, 17 tied a later epoch. Local predictions matched the maximum count in 36 cases and differed by one or two in twelve. The comparisons use local predictions. The cause of these differences remains unresolved.}
+
+\topic{Detector training histories}
+\chart{S03}{\textbf{One-step RAF-DB training.} The fully initialized YOLOv8n checkpoint matched epoch 51, at which validation mAP50 was 0.82978 and mAP50--95 was 0.68440. DFL denotes distribution focal loss.}
+\chart{S04}{\textbf{WIDER FACE training for the shared detector.} At epoch 207, mAP50--95 reached 0.36964. Both figures show raw metrics in blue and Gaussian smoothing with a standard deviation of three epochs in orange. Selection used raw values.}

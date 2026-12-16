@@ -1,0 +1,13 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Split & IoU $\geq0.50$ & Images & \multicolumn{2}{c}{Correct labels} & \multicolumn{2}{c}{Joint hits} & Net joint\\\cmidrule(lr){4-5}\cmidrule(lr){6-7} & & & Teacher & Student & Teacher & Student &\\\midrule
+Validation & Both & 1172 & 1067 & 1060 & 1067 & 1060 & $-7$\\
+Validation & Teacher only & 3 & 3 & 2 & 3 & 0 & $-3$\\
+Validation & Student only & 7 & 6 & 6 & 0 & 6 & $+6$\\
+Validation & Neither & 44 & 36 & 35 & 0 & 0 & 0\\
+\midrule
+Test & Both & 2929 & 2692 & 2697 & 2692 & 2697 & $+5$\\
+Test & Teacher only & 2 & 2 & 2 & 2 & 0 & $-2$\\
+Test & Student only & 16 & 12 & 14 & 0 & 14 & $+14$\\
+Test & Neither & 121 & 94 & 99 & 0 & 0 & 0\\
+\bottomrule\end{tabular*}

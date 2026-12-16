@@ -1,0 +1,32 @@
+{\raggedright\bfseries Matched crops $\cdot$ Three-member ensembles without flips\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+CLIP & Target & n & TP & FP & Prec. \% & Recall \% & Top error & Acc. \% & UAR \%\\
+\midrule
+Plain & Fear & 74 & 44 & 4 & 91.67 & 59.46 & Surprise (16) & 91.92 & 84.48\\
+Plain & Disgust & 160 & 113 & 28 & 80.14 & 70.62 & Neutral (16) & 91.92 & 84.48\\
+Gray20 & Fear & 74 & 46 & 7 & 86.79 & 62.16 & Surprise (11) & 91.75 & 84.81\\
+Gray20 & Disgust & 160 & 111 & 20 & 84.73 & 69.38 & Neutral (18) & 91.75 & 84.81\\
+Class gray & Fear & 74 & 46 & 9 & 83.64 & 62.16 & Surprise (15) & 92.50 & 85.24\\
+Class gray & Disgust & 160 & 114 & 21 & 84.44 & 71.25 & Neutral (17) & 92.50 & 85.24\\
+Prior & Fear & 74 & 52 & 22 & 70.27 & 70.27 & Surprise (11) & 91.20 & 86.05\\
+Prior & Disgust & 160 & 115 & 38 & 75.16 & 71.88 & Neutral (17) & 91.20 & 86.05\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries Automatic selection $\cdot$ Plain ensemble, both offsets and single student\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}\toprule
+CLIP & Target & n & TP & FP & Prec. \% & Recall \% & Top error & Acc. \% & UAR \%\\
+\midrule
+Plain & Fear & 74 & 44 & 4 & 91.67 & 59.46 & Surprise (16) & 91.26 & 83.69\\
+Plain & Disgust & 160 & 112 & 32 & 77.78 & 70.00 & Neutral (17) & 91.26 & 83.69\\
+Offsets & Fear & 74 & 62 & 46 & 57.41 & 83.78 & Surprise (8) & 91.00 & 86.98\\
+Offsets & Disgust & 160 & 128 & 54 & 70.33 & 80.00 & Neutral (10) & 91.00 & 86.98\\
+Student s0 & Fear & 74 & 47 & 8 & 85.45 & 63.51 & Surprise (12) & 91.66 & 84.67\\
+Student s0 & Disgust & 160 & 113 & 26 & 81.29 & 70.62 & Neutral (16) & 91.66 & 84.67\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries Correct labels by true class $\cdot$ Automatic offsets minus plain ensemble\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Surprise & Fear & Disgust & Happiness & Sadness & Anger & Neutral & All\\
+\midrule
+$-$7 & +18 & +16 & $-$7 & $-$11 & $-$8 & $-$9 & $-$8\\
+\bottomrule\end{tabular*}

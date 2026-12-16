@@ -1,0 +1,19 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Automatic classifier & \multicolumn{3}{c}{Validation} & \multicolumn{3}{c}{Test} & Both\\\cmidrule(lr){2-4}\cmidrule(lr){5-7} & Rev. & Same & Tie & Rev. & Same & Tie & rev.\\\midrule
+YOLOv8n s0 & 3 & 5 & 0 & 3 & 5 & 0 & 1\\
+YOLOv8n s1 & 5 & 2 & 1 & 6 & 2 & 0 & 4\\
+YOLOv8n s2 & 7 & 1 & 0 & 7 & 1 & 0 & 6\\
+YOLOv8s s0 & 6 & 2 & 0 & 8 & 0 & 0 & 6\\
+YOLO11n s0 & 6 & 2 & 0 & 7 & 1 & 0 & 5\\
+YOLO11s s0 & 4 & 3 & 1 & 5 & 3 & 0 & 3\\
+Plain CLIP s2 & 0 & 8 & 0 & 0 & 8 & 0 & 0\\
+Plain CLIP ×3 & 0 & 8 & 0 & 0 & 8 & 0 & 0\\
+Gray20 CLIP ×3 & 0 & 8 & 0 & 0 & 8 & 0 & 0\\
+Prior CLIP ×3 & 0 & 8 & 0 & 0 & 8 & 0 & 0\\
+MobileNetV3-L KD s2 & 6 & 2 & 0 & 7 & 1 & 0 & 5\\
+ConvNeXt-T KD s2 & 0 & 8 & 0 & 0 & 8 & 0 & 0\\
+CLIP KD s0 & 0 & 8 & 0 & 0 & 8 & 0 & 0\\
+\midrule
+Total & 37 & 65 & 2 & 43 & 61 & 0 & 30\\
+\bottomrule\end{tabular*}

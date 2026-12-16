@@ -1,0 +1,221 @@
+\documentclass[a4paper,11pt]{article}
+\input{layout}
+\begin{document}
+\bodyspacing
+\thispagestyle{plain}
+\pdfbookmark[1]{Abstract}{abstract}
+{\centering\linespread{1.15}\fontsize{20}{24}\selectfont\bfseries\TitleLines\par}
+\vspace{5pt}
+{\centering\linespread{1.15}\normalsize\selectfont\paperbyline\par}
+\begin{list}{}{\setlength{\leftmargin}{4mm}\setlength{\rightmargin}{4mm}}
+\item[]\small
+\noindent\textbf{Abstract.}\enspace
+A system can predict the right expression for the wrong face. We compared systems retrospectively on 3,068 photographs from the Real-world Affective Faces Database (RAF-DB). In 43 of 104 comparisons, a two-stage system predicted more labels correctly than a one-step detector but had fewer hits when the predicted box also had to overlap the target at an intersection over union of at least 0.50. On fixed face crops, knowledge distillation improved test accuracy in eight of nine paired runs. With automatic face selection, the selected student correctly labeled 2,812 photographs. Its box met the overlap requirement in 2,711 of them. On a three-face mosaic, replacing three teachers with one student reduced mean frame time from 155 to 65~ms. The joint accuracy difference was $+0.55$ percentage points, with a 95\% paired interval from $-0.07$ to $+1.17$.
+
+\medskip\noindent\textbf{Keywords.}\enspace Facial expression recognition, face detection, transfer learning, class imbalance, knowledge distillation, RAF-DB
+\end{list}
+\section{Introduction}
+Imagine a photograph of two people smiling. RAF-DB assigns a crowd-derived expression label to one designated face \citep{li2017}. Either smile could lead a classifier to predict happiness. Checking the selected box against the annotation lets us distinguish the two cases. Our outcome is agreement with the annotation. Facial appearance alone cannot establish a person's emotional state \citep{barrett2019}.
+
+Recent work combines detection and expression classification in one model \citep{wang2026fed}. Other studies use text prompts to guide expression recognition \citep{li2024,ma2025}, address class imbalance \citep{zeng2022} or transfer knowledge to a smaller inference system \citep{chang2024libreface}. These approaches address different parts of the problem. Fixing the crop lets us compare how classifiers learn. Returning to the original photograph then reveals what changes when the system must choose the crop itself.
+
+We asked three questions.
+
+\lead{RQ1. Target selection.}How often does requiring a correctly located face change the ranking of two systems?
+
+\lead{RQ2. Classifier training.}Which training choices help when every classifier receives the same crop?
+
+\lead{RQ3. Teacher replacement.}Can one student replace three teachers when the system has to choose a face on its own?
+
+\newpage
+\section{Study design and data}
+\subsection{How a face entered the comparison}
+Expression detectors can predict a box and a class together \citep{peng2024ncamamba,peng2025dbmda}. Separating missed detections from class errors still leaves a third possibility. A detector may find the target among several candidates while the classifier receives a different face. We therefore scored the box that supplied the prediction.
+
+\chart{01}{\textbf{Where the target annotation enters the experiment.} The matched route uses the annotation to prepare crops. Both routes that predict boxes must select a region before seeing the test annotation.}
+
+\subsection{Photographs and class balance}
+We held out roughly 10\% of each class in the official training set using seed 42. This left 11,045 training and 1,226 validation photographs. We kept all 3,068 official test images and paired records by filename within each split (\tabref{T01}).
+
+Only 74 test photographs carried the fear label, compared with 1,185 for happiness. Accuracy weights every photograph equally. Unweighted average recall (UAR) averages the seven class recalls, so one additional correct fear prediction contributes about 16 times as much as one additional correct happiness prediction.
+
+\newpage
+\subsection{Two scores for the same prediction}
+For photograph $i$, let $C_i=1$ when the predicted expression is correct. Let $Q_i=1$ when the selected box overlaps the annotated target at an intersection over union (IoU) of at least 0.50. We measured IoU before adding any crop margin. A missing box has $Q_i=0$. Label accuracy $A$ and joint accuracy $J$ use all $N$ photographs,
+\begin{equation}\label{eq:score}
+ A=\frac{1}{N}\sum_i C_i,\qquad J=\frac{1}{N}\sum_i C_i Q_i,\qquad N(A-J)=L+F .
+\end{equation}
+Here $L$ counts correct labels on boxes below the threshold and $F$ counts correct labels without a box. A one-step miss earns neither kind of credit. The two-stage classifier can still earn label credit by processing the entire image if detection fails. For classifiers evaluated only on whole images or prepared crops, joint accuracy is undefined (\tabref{T02}).
+
+\subsection{Selection and uncertainty}
+We analyzed 77 training records and 397 evaluations (\tabref{T03}). These include repeated settings and a training continuation. We used the stored predictions without retraining. The detectors combined class, box and edge-distribution losses \citep{feng2021tood,zheng2019diou,li2020gfl}. We selected their checkpoints by validation mean average precision across ten IoU thresholds from 0.50 to 0.95. The crop classifiers followed their own checkpoint rules (\tabref{T06}).
+
+We chose inference settings by validation label accuracy, breaking ties by UAR. We applied joint scoring afterward. A reversal required opposite signs for the two differences in correct counts.
+
+For training comparisons we report the mean and sample standard deviation (SD) of changes across paired seeds in percentage points (pp). For fixed systems we resampled paired photographs 50,000 times and took the 2.5th and 97.5th percentiles \citep{efron1979}. Exact two-sided McNemar tests used the discordant outcomes \citep{mcnemar1947}. These exploratory calculations omit retraining, model selection, multiple comparisons and possible clustering by source.
+
+\newpage
+\section{Experiments}
+\subsection{Whole photographs and input size}
+How accurately could a classifier label the whole image without selecting a face? With YOLOv8n weights trained at 640 pixels, the number of correct test labels climbed from 723 at 224 pixels to 2,202 at 384 and 2,669 at 640 (86.99\%). UAR rose from 25.89\% to 79.18\% across the sweep (\tabref{T04}). Downsampling alters both facial detail and the scale relative to training \citep{touvron2019resolution}. Retraining at each size would answer a different question.
+
+A separate EfficientFace classifier used annotated crops \citep{zhao2021}. Continued training raised accuracy from 67.01\% to 68.94\% without test flips, yet UAR fell from 61.45\% to 58.93\%. It gained 73 correct happiness labels while losing ten for fear and 17 for disgust. Neither classifier produced a box that we could check.
+
+\subsection{One-step detection with a finer grid}
+We trained YOLOv8n to predict the RAF-DB target box and its expression \citep{yolov8}. Adding a stride-four feature level (P2) increased candidate positions from 8,400 to 34,000 at 640 pixels \citep{lin2017fpn}. Each seed pair shared 162 initial backbone tensors.
+
+\tbl{p2}{Correct predictions with and without P2. Changes subtract the standard grid (Base) from P2. Validation used 1,226 images and test used 3,068. Misses count as errors.}
+
+P2 reduced validation accuracy in all three pairs. Mean test accuracy changed by $+0.23$~pp (SD 0.79) as computation rose from 8.09 to 14.98 GFLOPs. The mean validation change was $-1.41$~pp (SD 0.95). We retained all six models, a detector initialized with all compatible pretrained weights and a corrected earlier detector for the system comparison (\tabref{T05}).
+
+\newpage
+\subsection{Separating face detection from classification}
+The two-stage pipeline lets us change classifiers while keeping the face detector fixed. We used a YOLOv8n trained for 300 epochs on WIDER FACE, which supplies face boxes without expression labels \citep{yang2016}. The saved weights matched epoch 207. A larger detector had higher peak validation mean average precision at IoU 0.50, but the archive contained no recognition results for that detector (\tabref{T06}).
+
+\chart{02}{\textbf{Two ways to supply the same classifier with a crop.} The 0.40 threshold selects a box during preparation. The 0.50 threshold in Eq.~\eqref{eq:score} determines joint credit on original photographs.}
+
+For matched crops we chose the detection with greatest target overlap among up to 20 boxes at confidence 0.05. If no box reached IoU 0.40, we used the annotation. Preparation notes record 67 substitutions in training, nine in validation and 15 in testing. We added a 20\% margin per side to a square based on the longer edge and saved 224-pixel crops.
+
+For automatic selection we tested 27 combinations of ranking rule, confidence cutoff and margin per classifier. YOLO11s \citep{yolo11} at seed 0 ranked boxes by area times confidence, with a cutoff of 0.05 and a 10\% margin. It gained 19 correct labels overall. The crop location, margin and rendering all changed. We therefore held the saved crops fixed for the next four experiments.
+
+\newpage
+\subsection{Training recipe, weight source and network size}
+We first changed the training recipe for three lightweight classifiers \citep{howard2019}. The enhanced AdamW recipe \citep{loshchilov2019} combined stronger augmentation \citep{cubuk2020,zhong2020}, mixup, CutMix, smaller batches, longer schedules and exponential weight averaging \citep{zhang2018,yun2019,morales2024}. With seed and initialization fixed, EfficientFace gained 137 correct labels and the two MobileNetV3 variants gained 67 and 89. For the large variant, the 2.90~pp gain in accuracy accompanied just 0.26~pp in UAR.
+
+\tbl{training}{Recognition on matched test crops. The first six rows pair recipes at seed 0. The remaining rows give three-seed means $\pm$ SD. All inputs were 224 pixels. Table~\ref{tab:T07} includes other architectures, resolutions and the three-seed MobileNetV3-L mean.}
+
+For ConvNeXt-T, replacing ImageNet-1k weights with weights pretrained on ImageNet-22k and tuned on 1k improved mean accuracy by 1.24~pp \citep{liu2022}. The three test gains were 63, 21 and 30 correct labels. On validation the changes were $+17$, $-3$ and $-1$. The apparent consistency of the improvement depended on the split.
+
+With the latter weights, scaling from Tiny to Small improved validation accuracy in all three pairs but reduced mean test accuracy by 0.13~pp. Base gained 0.66~pp over Tiny. Resizing saved crops to 320 pixels added zero and six correct labels in two Tiny pairs. Enlarging a crop after saving it at 224 pixels cannot restore the detail lost during preparation. We next compared two models of similar size that had learned from different sources.
+
+\newpage
+\subsection{Visual transfer from CLIP}
+We compared ConvNeXt-B (87.57 million parameters) with the similarly sized visual encoder of Contrastive Language--Image Pre-training (CLIP, 86.20 million) \citep{radford2021,dosovitskiy2021vit}. We fine-tuned the full ViT-B/16 image encoder and a seven-class linear head without text input.
+
+Each 224-pixel crop yielded 196 patches. After 12 transformer blocks, the projected class token provided 512 features for the new linear head. We reduced the learning rate by a factor of 0.75 per layer toward the input so that earlier layers changed more slowly.
+
+Across three seeds, CLIP led ConvNeXt-B in mean accuracy (90.15\% versus 89.45\%) but trailed in mean UAR (82.56\% versus 82.83\%). Architecture, pretraining and optimization all differed. These results cannot isolate the contribution of language supervision.
+
+\tbl{clip}{Plain CLIP on matched crops. Each group gives the number of correct predictions, label accuracy and UAR on 1,226 validation or 3,068 test crops. The ensemble averages the three probability vectors for each image before choosing a class.}
+
+The mean describes what happened across training runs. At inference we could choose one run using validation results or combine all three. Validation accuracy selected seed 2 even though it had the lowest validation UAR. Combining the models added 13 correct validation labels and 32 correct test labels over that run (\figref{G05}).
+
+The ensemble correctly classified 2,820 test crops. Of the remaining 248 errors, 77 involved fear or disgust. Together these classes accounted for less than 8\% of the photographs but nearly a third of the errors.
+
+\newpage
+\subsection{Grayscale images and rare-class errors}
+The plain ensemble missed 30 of 74 fear targets and 47 of 160 disgust targets. It confused fear with surprise and disgust with neutral 16 times each. Fear also stood out in the training data. Nearly half of its photographs carried a grayscale flag (126/253), compared with 383 of 4,295 for happiness.
+
+On matched test crops, the ensemble recognized 31 of 34 fear targets flagged as grayscale and 13 of 40 flagged as color. The flags describe entire photographs. Moreover, 28 of the grayscale images had consecutive filenames. A common source could account for some of the difference between the groups.
+
+To hold subjects and scenes fixed, we compared archived predictions for the same 2,621 color crops before and after grayscale conversion. We tracked correct fear predictions and false alarms separately. Predicting fear more often can improve recall even as precision declines.
+
+We repeated this comparison for four ensembles. The plain models used the original training recipe. Gray20 converted 20\% of training inputs to grayscale in expectation. The class-dependent recipe varied this probability by expression. The fourth recipe used training class frequencies to adjust the loss.
+
+\tbl{conversion}{Color crops before and after grayscale conversion. Each cell gives the original count followed by the converted count. Parentheses give group sizes. Counts after conversion come from rounded aggregate summaries. All four ensembles used matched crops.}
+
+For the plain ensemble, conversion gained six fear hits but added eight false alarms and lost 17 disgust hits. The class-dependent ensemble lost four fear hits. The response to conversion therefore varied with training. We next examined whether changing the training distribution or the final decision could improve recall without the same cost.
+
+\newpage
+\noindent\textbf{Training changes and decision offsets.}
+We compared two grayscale augmentation schedules with a loss adjustment that incorporated class frequencies. All three changed training. A separate experiment shifted only the final decisions of the plain ensemble after automatic selection.
+
+\tbl{errors}{Rare-class predictions among 3,068 test images. TP and FP count true and false positives. Each row uses three CLIP models except the single student. Table~\ref{tab:T08} gives precision, recall and the most frequent errors.}
+
+We retained grayscale training if it improved mean validation UAR while reducing accuracy by at most 0.30~pp. Gray20 improved validation UAR by 0.95~pp. Class-dependent conversion reduced it by 0.14~pp, failing the rule despite its higher test ensemble accuracy. Adding log class frequencies during training \citep{menon2021} gained eight fear hits and 18 false positives over the plain matched ensemble.
+
+Both grayscale recipes gained 0.27~pp in mean test accuracy. For Gray20, seed 0 gained 27 correct predictions while seeds 1 and 2 each lost one. The three-seed mean therefore hides the direction of two comparisons.
+
+On automatic inputs we kept the plain ensemble fixed. Of 169 offset pairs, 43 preserved or improved validation accuracy. Offsets of $+2.25$ for fear and $+0.75$ for disgust raised test fear recall from 59.46\% to 83.78\% while precision fell from 91.67\% to 57.41\%. The other five classes lost 42 correct labels, outweighing the 34 gained for fear and disgust. This explains how UAR rose by 3.29~pp while the system lost eight correct answers overall.
+
+\newpage
+\subsection{Distillation and ensemble selection}
+At teacher selection, the three Gray20 models together led eligible fixed ensembles with 1,111 correct labels on 1,226 matched validation crops. Could their probability estimates help a single classifier learn? We compared knowledge distillation (KD) \citep{hinton2015,momin2021} with ordinary training in three families, pairing each student with a control of the same architecture, initial weight source, recipe and seed.
+
+The teachers remained frozen. Each received the same augmented crop as the student with its own channel normalization. For softmax $S$, teacher logits $z_j$, student logits $z$, training target $t$ and cross-entropy $H$, we used temperature $T=2$ and weight $\alpha=0.70$,
+\begin{equation}
+q_T=\tfrac13\sum_{j=1}^3 S(z_j/T),\qquad
+\mathcal L=(1-\alpha)H(t,S(z))+\alpha T^2H(q_T,S(z/T)).
+\end{equation}
+
+\tbl{kd}{Student minus control on matched crops. Columns s0--s2 show changes in correct labels by seed. The last two columns summarize paired test differences in percentage points. Table~\ref{tab:T09} gives both counts in each pair.}
+
+All nine students gained on validation and eight gained on test. The ConvNeXt-T mean depended heavily on seed 2. Its other two seeds averaged only $+0.07$~pp. The intervals in \tabref{histogram} describe image sampling with the fitted models fixed.
+
+Validation selected the CLIP student at seed 0. Its 2,825 correct test labels exceeded its own Gray20 control by 54, the three teachers together by ten and a four-model greedy ensemble by four (\tabref{T10}). The first difference measures a training change. The others compare ways of running the classifiers. The greedy search considered 57 classifiers, adding votes while validation performance improved. Its four-member selection had no automatic evaluation (\figref{S05}).
+
+\newpage
+\section{Results on original photographs}
+\subsection{Changing the input and changing the score}
+We linked each of the 13 automatic systems to its matched-crop result by classifier and seed or ensemble membership (\tabref{T11}). We first counted photographs that changed from correct to incorrect or vice versa. Then we held the automatic predictions fixed and applied the localization requirement.
+
+\tbl{systems}{From matched crops to joint hits on 3,068 photographs. Subtract Lost from Crop and add Gained to obtain Label. Subtract Low IoU and No box from Label to obtain Joint. The one-step detector has no matched input.}
+
+Across all 13 systems, changing the input shifted the correct count by $-20$ to $+51$. The net change could hide substantial disagreement. The MobileNetV3-L student lost 104 correct labels and recovered 104 others. Joint scoring removed 86 to 109 correct labels per system, more than the absolute net input change in every case (\tabref{transitions}).
+
+\subsection{When the ranking reversed}
+We compared eight one-step detectors with each automatic system. Of the 104 pairs, 43 reversed on test and 37 on validation, with 30 reversing on both (\tabref{orders}). In every test reversal the automatic system led on labels and trailed on joint hits. All five automatic CLIP systems and the ConvNeXt-T student stayed ahead of every one-step detector on both scores.
+
+Consider the YOLO pair in \tabref{systems}, chosen after inspecting the results. Automatic YOLO11s led by 45 correct labels (86.64\% versus 85.17\%). It lost 89 to localization, compared with five for the one-step detector. Those 84 extra deductions left YOLO11s with 39 fewer joint hits (83.74\% versus 85.01\%).
+
+\newpage
+\subsection{Where the extra deductions arose}
+With one face candidate, automatic YOLO11s led by 59 labels and 55 joint hits. With several candidates it trailed by nine labels and 86 joint hits. With no candidate it trailed by five and eight. The ordering within each group held, yet photographs with several candidates accounted for 77 of the 84 extra deductions (\tabref{candidates}).
+
+\chart{04}{\textbf{Localization and the credit given to correct labels.} Panel a compares automatic YOLO11s with one-step YOLOv8n. Panel b partitions correct CLIP student predictions. Panel c includes all low-overlap boxes, even those with an incorrect expression.}
+
+The YOLO label difference was $+1.47$~pp (95\% interval $[+0.16,+2.80]$). The joint difference was $-1.27$~pp ($[-2.67,+0.13]$). The latter interval includes zero (\tabref{pairs}). On validation the automatic system also led by 19 labels and trailed by 16 joint hits.
+
+The CLIP student and automatic YOLO11s shared the same recorded overlaps. Of 113 low-overlap selections, 102 had IoU at most 0.10. A separate scan found a qualifying candidate in 106 of 107 failures with several candidates. The scan retained only the best overlap and reconstructed annotations differently. We cannot tell how many joint hits a different ranking rule would recover.
+
+\newpage
+\subsection{One student versus three teachers}
+When the CLIP student switched from matched crops to automatic selection, it lost 26 correct labels and recovered 13. Accuracy fell from 92.08\% to 91.66\%. The change was $-0.42$~pp (95\% interval $[-0.81,-0.03]$). The exact test on the 39 discordant outcomes gave $p=0.053$. The percentile interval and exact test fall on opposite sides of their conventional cutoffs. Both omit the effects of model selection.
+
+Of the student's 2,812 correct labels, 93 came from boxes below IoU 0.50 and eight from whole-image fallbacks. Joint accuracy was therefore 2,711/3,068 (88.36\%). The teachers earned 2,694 joint hits. Five of the student's 17 extra hits came from images where both boxes qualified and twelve from images where only one qualified (\tabref{strata}).
+
+\tbl{replacement}{Replacing the three Gray20 teachers with one CLIP student. Each difference subtracts the teacher count from the student count on the same split. The automatic systems used their own validation settings.}
+
+The student trailed by one to ten joint hits across all 27 shared validation settings. On test, the student ranked boxes by area times confidence at cutoff 0.05. The teachers ranked by area at cutoff 0.25. Both used a 20\% margin. The student's advantages of $+0.39$~pp for labels and $+0.55$~pp for joint accuracy had intervals of $[-0.23,+0.98]$ and $[-0.07,+1.17]$~pp. Neither comparison establishes superiority or equivalence.
+
+Four teacher settings tied on validation label accuracy and UAR but yielded different joint totals. The selection rule retained the first. Choosing by joint hits would have changed the comparison. Only the separately selected settings were available for the test photographs.
+
+\newpage
+\subsection{Processing time}
+The timing experiment classified every detected face. On a GTX 1660 SUPER we timed 30 repetitions after three warm-ups, synchronizing the GPU at both boundaries. The timer covered frame copying, detection, cropping, classification and drawing. It excluded capture and decoding.
+
+\tbl[10]{runtime}{Recognition and frame time for six automatic systems. Recognition scores use one target per RAF-DB test photograph. The last two columns give mean times for two separate, fixed inputs. The timing experiment processed all detected faces.}
+
+Replacing three teachers with one student reduced classifier parameters from 258.59 to 86.20 million. Mean frame time fell from 72 to 33~ms on one photograph and from 155 to 65~ms on a three-face mosaic (\tabref{T12}). A single undistilled CLIP model took 33 and 66~ms. The similar single-model timings suggest that most of the saving came from running fewer classifiers.
+
+YOLO11s was fastest on the mosaic at 30~ms, followed by the MobileNetV3-L student at 34~ms and the ConvNeXt-T student at 38~ms. Among these three faster systems, ConvNeXt-T had the highest joint accuracy (86.96\%), 1.40~pp below the CLIP student. Replacing the CLIP student with ConvNeXt-T saved 27~ms on this particular mosaic.
+
+The two inputs differed in content as well as face count. Their timing difference cannot estimate the cost of processing one additional face in video.
+
+The classifier-only benchmark in \tabref{T12} used random tensors. For a batch of three, the CLIP student took a median 38.75~ms in ONNX Runtime on CUDA and 42.67~ms in PyTorch on CUDA. Subtracting either median from the 65~ms frame mean would mix different inputs and timing procedures.
+
+\newpage
+\section{Discussion}
+The two smiling faces in the opening example illustrate why a correct expression can be ambiguous. In the validation cases in \figref{05}, the student correctly predicted happiness with zero recorded overlap. In another case it predicted sadness for surprise despite an IoU of 0.9024. Reporting both scores makes the first failure visible while retaining the second as a classification error.
+
+The aggregate ranking depended on the mix of single- and multiple-candidate photographs and on the initial label advantage. Candidate counts need not equal the number of people in a photograph. The one-step detector learned from designated RAF-DB targets, whereas WIDER FACE taught the two-stage detector to find faces in general. Differences in supervision, ranking and pixel preparation prevent attributing the reversal to architecture alone. A direct test of ranking would save every candidate and classify each alternative crop with the same weights.
+
+The crop experiments also show why class recall needs a companion measure. The offset rule recovered more fear targets, but nearly half the resulting fear calls were false positives.
+
+On fixed crops, distillation improved mean accuracy in all three families. After automatic selection the student and teachers used different box rules. To isolate the training effect on joint accuracy, each student and its undistilled control would need the same selection and fallback rules. Estimating video latency would likewise require representative frames and repeated sessions.
+
+We used an existing archive. Earlier test sweeps and error inspection informed later choices \citep{dwork2015holdout}. Unique filenames cannot exclude repeated people or source events. A confirmatory study would fix the systems and scoring rules before testing on new photographs grouped by source.
+
+\section{Conclusion}
+When the intended face matters, report both label and joint accuracy. The CLIP student retained 2,711 joint hits and processed both fixed inputs faster than its three teachers. Whether distillation itself improves joint accuracy under automatic selection remains open.
+
+\medskip
+\note{\textbf{Data and assistance.} This retrospective analysis uses existing annotations and model outputs. The report reproduces no face photographs. Dataset access remains subject to the providers' terms. OpenAI Codex assisted with analysis code, numerical and reference checks, figures, simulated review, writing, editing and typesetting.}
+
+\clearpage
+\compact
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\clearpage
+\input{appendix}
+\end{document}

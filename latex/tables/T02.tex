@@ -1,0 +1,15 @@
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}Xll@{}}\toprule
+Protocol & Target box & Input and decision & If no box qualifies & Scores\\
+\midrule
+Whole image & None & Classify the original image. & No box output & Label\\
+Early crop & Preparation & Crop the annotated face with the early preprocessing. & No box output & Label\\
+One-step & Scoring only & Keep the top detection if its score reaches the cutoff. & Count a miss & Label, joint\\
+Matched & Preparation & Save the detection with highest target IoU if IoU $\geq$ 0.40. & Use the target box & Label\\
+Matched, flip & Preparation & Average probabilities for the saved crop and its mirror. & As for matched & Label\\
+Ensemble & Preparation & Average member probabilities for each saved crop. & As for matched & Label\\
+Ensemble, flip & Preparation & Average views within members, then average members. & As for matched & Label\\
+Automatic & Scoring only & Rank detections by confidence, area or their product. & Classify the full image & Label, joint\\
+With offsets & Scoring only & Shift two log probabilities in the plain automatic ensemble. & As for automatic & Label\\
+Box reference & At inference & Crop the annotation in memory at the selected margin. & No box output & Label\\
+WIDER FACE & Scoring only & Evaluate face detections across the validation set. & Use logged results & Detection mAP\\
+\bottomrule\end{tabularx}

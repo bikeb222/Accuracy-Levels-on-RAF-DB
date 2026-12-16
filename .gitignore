@@ -1,0 +1,16 @@
+# Publish only typesetting sources and documentation.
+*
+!/.gitignore
+!/README.md
+!/README.zh-CN.md
+!/docs/
+!/docs/*.md
+!/docs/*.pdf
+!/latex/
+!/latex/*.tex
+!/latex/*.bib
+!/latex/README.md
+!/latex/tables/
+!/latex/tables/*.tex
+!/latex/figures/
+!/latex/figures/*.pdf

@@ -1,0 +1,21 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}\toprule
+Init. & Seed & Strides & Epoch & M & GFLOPs & Miss & Label & Acc. \% & UAR \% & Joint & Joint \%\\
+\midrule
+Backbone & 0 & 8/16/32 & 57 & 3.01 & 8.09 & 4 & 2,565 & 83.60 & 73.69 & 2,556 & 83.31\\
+Backbone & 1 & 8/16/32 & 57 & 3.01 & 8.09 & 7 & 2,596 & 84.62 & 74.56 & 2,590 & 84.42\\
+Backbone & 2 & 8/16/32 & 69 & 3.01 & 8.09 & 6 & 2,591 & 84.45 & 75.34 & 2,585 & 84.26\\
+Backbone & 0 & 4/8/16/32 & 65 & 3.17 & 14.98 & 10 & 2,588 & 84.35 & 74.62 & 2,582 & 84.16\\
+Backbone & 1 & 4/8/16/32 & 60 & 3.17 & 14.98 & 6 & 2,575 & 83.93 & 73.41 & 2,567 & 83.67\\
+Backbone & 2 & 4/8/16/32 & 71 & 3.17 & 14.98 & 4 & 2,610 & 85.07 & 75.90 & 2,604 & 84.88\\
+\midrule
+Full & 0 & 8/16/32 & 51 & 3.01 & 8.09 & 3 & 2,613 & 85.17 & 75.42 & 2,608 & 85.01\\
+Legacy & 0 & 8/16/32 & 82 & 3.01 & 8.09 & 2 & 2,546 & 82.99 & 72.97 & 2,535 & 82.63\\
+\bottomrule\end{tabular*}
+\par\vspace{9pt}
+{\raggedright\bfseries Paired label accuracy $\cdot$ P2 minus standard, backbone initialization only\par}\vspace{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Split & Images & Pairs & Mean (pp) & SD (pp) & Improved & Declined\\
+\midrule
+Validation & 1,226 & 3 & $-$1.41 & 0.95 & 0 & 3\\
+Test & 3,068 & 3 & +0.23 & 0.79 & 2 & 1\\
+\bottomrule\end{tabular*}

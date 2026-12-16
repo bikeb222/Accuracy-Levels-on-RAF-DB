@@ -1,0 +1,23 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+Classifier and input & Saved & Train px & Test px & Request & File & Correct & Acc. \% & UAR \%\\
+\midrule
+YOLOv8n, whole & 157 & 640 & 224 & Size only & Unique & 723 & 23.57 & 25.89\\
+YOLOv8n, whole & 157 & 640 & 256 & Size only & Unique & 913 & 29.76 & 32.17\\
+YOLOv8n, whole & 157 & 640 & 320 & Size only & Unique & 1,581 & 51.53 & 49.18\\
+YOLOv8n, whole & 157 & 640 & 384 & Size only & Unique & 2,202 & 71.77 & 63.53\\
+YOLOv8n, whole & 157 & 640 & 448 & Size only & Unique & 2,442 & 79.60 & 71.11\\
+YOLOv8n, whole & 157 & 640 & 512 & Size only & Unique & 2,597 & 84.65 & 76.63\\
+YOLOv8n, whole & 157 & 640 & 640 & Size only & Unique & 2,669 & 86.99 & 79.18\\
+\midrule
+YOLOv8n, crop & 168 & 100 & 100 & Augment off & A & 2,539 & 82.76 & 72.74\\
+YOLOv8n, crop & 168 & 100 & 100 & Augment on & A & 2,539 & 82.76 & 72.74\\
+YOLOv8n, crop & 168 & 100 & 128 & Augment off & A & 2,539 & 82.76 & 72.74\\
+YOLOv8n, crop & 168 & 100 & 128 & Augment on & A & 2,539 & 82.76 & 72.74\\
+YOLOv8n, crop & 168 & 100 & 160 & Augment off & B & 2,593 & 84.52 & 74.12\\
+YOLOv8n, crop & 168 & 100 & 160 & Augment on & B & 2,593 & 84.52 & 74.12\\
+\midrule
+EfficientFace, initial & 29 & 224 & 224 & Flip off & Unique & 2,056 & 67.01 & 61.45\\
+EfficientFace, initial & 29 & 224 & 224 & Flip on & Unique & 2,119 & 69.07 & 63.59\\
+EfficientFace, continued & 19 & 224 & 224 & Flip off & Unique & 2,115 & 68.94 & 58.93\\
+EfficientFace, continued & 19 & 224 & 224 & Flip on & Unique & 2,192 & 71.45 & 60.33\\
+\bottomrule\end{tabular*}
