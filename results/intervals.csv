@@ -1,0 +1,13 @@
+split,comparison,A,B,n,both_correct,only_A,only_B,both_wrong,delta_B_minus_A_pp,bootstrap_low_pp,bootstrap_high_pp,exact_mcnemar_two_sided,protocol_a,protocol_b,resamples,seed,stream
+val,label,v8n_full_s0,y11s_s0,1226,973,58,77,118,1.5497553,,,,one_step,automatic,,,endpoint-pairs
+val,joint,v8n_full_s0,y11s_s0,1226,939,91,75,121,-1.3050571,,,,one_step,automatic,,,endpoint-pairs
+test,label,v8n_full_s0,y11s_s0,3068,2421,192,237,218,1.46675359,0.16297262,2.80312907,0.0335204,one_step,automatic,50000,20261214,endpoint-pairs
+test,joint,v8n_full_s0,y11s_s0,3068,2344,264,225,235,-1.27118644,-2.67275098,0.1303781,0.08561584,one_step,automatic,50000,20261214,endpoint-pairs
+val,automatic_teacher_student,automatic/clipb16_ftgray20_x3,automatic/clipb16_kd_s0,1226,1088,24,15,99,-0.73409462,,,,automatic,automatic,,,paired_images
+val,matched_teacher_student,ensemble/gray20_x3,matched/clipb16_kd_s0,1226,1092,19,18,97,-0.08156607,,,,ensemble,matched,,,paired_images
+val,student_input,matched/clipb16_kd_s0,automatic/clipb16_kd_s0,1226,1095,15,8,108,-0.57096248,,,,matched,automatic,,,paired_images
+test,automatic_teacher_student,automatic/clipb16_ftgray20_x3,automatic/clipb16_kd_s0,3068,2762,38,50,218,0.39113429,-0.22816167,0.97783572,0.24079312,automatic,automatic,50000,20261212,paired_images
+test,matched_teacher_student,ensemble/gray20_x3,matched/clipb16_kd_s0,3068,2778,37,47,206,0.32594524,-0.26075619,0.91264668,0.32613417,ensemble,matched,50000,20261212,paired_images
+test,student_input,matched/clipb16_kd_s0,automatic/clipb16_kd_s0,3068,2799,26,13,230,-0.42372881,-0.8148631,-0.03259452,0.05325191,matched,automatic,50000,20261212,paired_images
+val,joint,clipb16_ftgray20_x3,clipb16_kd_s0,1226,1046,24,20,136,-0.32626427,,,,automatic,automatic,,,joint_pairs
+test,joint,clipb16_ftgray20_x3,clipb16_kd_s0,3068,2655,39,56,318,0.55410691,-0.06518905,1.17340287,0.10017333,automatic,automatic,50000,20261213,joint_pairs

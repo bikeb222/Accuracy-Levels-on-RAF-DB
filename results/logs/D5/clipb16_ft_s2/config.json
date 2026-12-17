@@ -1,0 +1,59 @@
+{
+  "arch": "clip_vit_b16",
+  "init": "clip",
+  "seed": 2,
+  "recipe_name": "clip_ft",
+  "class_names": [
+    "surprise",
+    "fear",
+    "disgust",
+    "happiness",
+    "sadness",
+    "anger",
+    "neutral"
+  ],
+  "img_size": 224,
+  "mean": [
+    0.48145466,
+    0.4578275,
+    0.40821073
+  ],
+  "std": [
+    0.26862954,
+    0.26130258,
+    0.27577711
+  ],
+  "recipe": {
+    "epochs": 50,
+    "patience": 15,
+    "batch": 128,
+    "lr": 0.00015,
+    "layer_decay": 0.75,
+    "clip_grad": 1.0,
+    "min_lr_ratio": 0.01,
+    "warmup_epochs": 3,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "amp": true,
+    "aug": "randaugment",
+    "erasing": 0.4,
+    "mix_prob": 0.5,
+    "mixup_alpha": 0.2,
+    "cutmix_alpha": 1.0,
+    "ema": 0.999,
+    "ema_tau": 500
+  },
+  "init_info": {
+    "arch": "clip_vit_b16",
+    "init": "clip",
+    "loaded": 152,
+    "model_tensors": 152,
+    "not_loaded": [],
+    "check_cosine_vs_official": 0.999999
+  },
+  "data": "rafdb_detcrop_m20_224",
+  "num_train": 11045,
+  "num_val": 1226,
+  "amp_used": true,
+  "amp_fallback_fp32": false
+}

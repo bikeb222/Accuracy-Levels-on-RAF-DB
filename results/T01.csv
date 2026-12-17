@@ -1,0 +1,12 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6,field_7,field_8
+header,Expression,Train all,Train gray,Validation all,Validation gray,Test all,Test gray,Test color
+row,Surprise,"1,161",134,129,13,329,24,305
+row,Fear,253,126,28,11,74,34,40
+row,Disgust,645,89,72,5,160,26,134
+row,Happiness,"4,295",383,477,39,"1,185",95,"1,090"
+row,Sadness,"1,784",441,198,53,478,116,362
+row,Anger,635,142,70,17,162,36,126
+row,Neutral,"2,272",356,252,37,680,116,564
+total,Total,"11,045","1,671","1,226",175,"3,068",447,"2,621"
+note,"Counts refer to photographs. The 12,271 official training images were split within class using seed 42. Together with the intact test set they yield 15,339 unique filenames. People or sources may recur.",,,,,,,
+note,Gray is a subset of all images in each split. The flag includes grayscale modes and RGB thumbnails of at most 96 × 96 pixels with mean absolute channel differences |R − G| and |G − B| summing to less than 4.,,,,,,,

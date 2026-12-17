@@ -1,0 +1,43 @@
+{
+  "arch": "mobilenet_v3_large",
+  "init": "imagenet",
+  "seed": 0,
+  "class_names": [
+    "surprise",
+    "fear",
+    "disgust",
+    "happiness",
+    "sadness",
+    "anger",
+    "neutral"
+  ],
+  "img_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "recipe": {
+    "epochs": 100,
+    "patience": 20,
+    "batch": 256,
+    "lr": 0.001,
+    "min_lr_ratio": 0.01,
+    "warmup_epochs": 3,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "amp": true
+  },
+  "init_info": {
+    "arch": "mobilenet_v3_large",
+    "init": "imagenet"
+  },
+  "data": "rafdb_detcrop_m20_224",
+  "num_train": 11045,
+  "num_val": 1226
+}

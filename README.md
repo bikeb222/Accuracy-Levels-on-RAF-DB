@@ -4,6 +4,10 @@
 
 Guowei Zhao · Course report for Professor Erik K. Grimmelmann
 
+[Training code](scripts/README.md) · [Training histories and results](results/README.md) · [Run register](results/runs.csv) · [Evaluation scores](results/evaluations.csv)
+
+Run `python scripts/verify_results.py` to check the published metrics with Python alone.
+
 [Full report](docs/Report.pdf) · [Report and tables](docs/Report-and-Tables.pdf) · [Figures](docs/Figures.pdf) · [Evaluation guide](docs/Evaluation.md) · [LaTeX source](latex/README.md) · [中文说明](README.zh-CN.md)
 
 Two people in a photograph may both be smiling. A system can predict the right label while selecting the wrong face. How often does checking the selected face change which system wins?
@@ -41,6 +45,6 @@ The first change altered the model input. The second change applied a stricter s
 
 This retrospective study measures agreement with annotated expressions. Earlier test sweeps and error inspection informed later experiments. The observed rankings require confirmation on independent photographs.
 
-This repository contains the report, its typesetting sources and explanatory documentation. It excludes face photographs, datasets, checkpoints, per-image predictions and the classroom demonstration. Access to RAF-DB and WIDER FACE remains subject to each provider’s terms.
+This repository contains training and evaluation code, experiment configurations, aggregate results, epoch histories and the report with its LaTeX sources. It excludes face photographs, datasets, checkpoints, per-image predictions and the classroom demonstration. Access to RAF-DB and WIDER FACE remains subject to each provider’s terms.
 
 [Build the PDFs from the included sources](latex/README.md). The tables and vector figures are ready for typesetting. Rebuilding the documents does not run model training or inference.

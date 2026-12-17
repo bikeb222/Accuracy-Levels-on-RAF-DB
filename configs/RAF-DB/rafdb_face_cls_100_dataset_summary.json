@@ -1,0 +1,33 @@
+{
+  "train": {
+    "sadness": 1784,
+    "happiness": 4295,
+    "surprise": 1161,
+    "fear": 253,
+    "disgust": 645,
+    "anger": 635,
+    "neutral": 2272
+  },
+  "val": {
+    "happiness": 477,
+    "anger": 70,
+    "sadness": 198,
+    "surprise": 129,
+    "disgust": 72,
+    "fear": 28,
+    "neutral": 252
+  },
+  "test": {
+    "sadness": 478,
+    "surprise": 329,
+    "happiness": 1185,
+    "disgust": 160,
+    "anger": 162,
+    "fear": 74,
+    "neutral": 680
+  },
+  "num_images": 15339,
+  "image_size": 100,
+  "margin_ratio": 0.15,
+  "dataset_root": ".\\dataset\\RAF-DB"
+}

@@ -1,0 +1,18 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6,field_7,field_8,field_9
+header,No.,ID,System,Input,Params (M),Val. %,Test correct,Test %,UAR %
+row,1,D1,YOLOv8n-cls 640,Whole,1.45,—,"2,669",86.99,79.18
+row,2,D2,YOLOv8n full init.,One-step,3.01,84.09,"2,613",85.17,75.42
+row,3,D3,YOLO11s-cls s0,Matched,5.45,84.91,"2,639",86.02,77.22
+row,4,D4,MobileNetV3-L enhanced s0,Matched,4.21,84.34,"2,604",84.88,74.06
+row,5,D4,ConvNeXt-B 22k s0,Matched,87.57,88.01,"2,737",89.21,82.53
+row,6,D5,CLIP s2,Matched,86.20,89.15,"2,788",90.87,83.43
+row,7,D5,Plain CLIP ×3,Matched,258.59,90.21,"2,820",91.92,84.48
+row,8,D6,Gray20 CLIP ×3,Matched,258.59,90.62,"2,815",91.75,84.81
+row,9,D6,Prior-adjusted CLIP ×3,Matched,258.59,90.05,"2,798",91.20,86.05
+row,10,D7,MobileNetV3-L KD s2,Matched,4.21,84.83,"2,644",86.18,74.91
+row,11,D7,ConvNeXt-T KD s2,Matched,27.83,88.17,"2,769",90.25,82.41
+row,12,D7,CLIP KD s0,Matched,86.20,90.54,"2,825",92.08,84.96
+row,13,D7,Greedy ensemble ×4,Matched,286.41,91.52,"2,821",91.95,84.93
+note,"Rows illustrate the seven directions in order. Validation (1,226) and test (3,068) give label accuracy. UAR is test unweighted average recall. The whole-image test sweep lacks a comparable validation result, shown as a dash.",,,,,,,,
+note,Parameter counts are in millions for the expression detector in row 2 and all classifier members elsewhere. Matched rows exclude the crop detector and use the target annotation during preparation.,,,,,,,,
+note,The suffix s denotes the training seed. KD denotes knowledge distillation. Ensembles average probabilities per image. Row 3 uses saved crops. Its automatic counterpart appears in Table 11. Match rows by model and seed.,,,,,,,,

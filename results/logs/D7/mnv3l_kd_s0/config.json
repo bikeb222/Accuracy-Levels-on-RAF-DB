@@ -1,0 +1,71 @@
+{
+  "arch": "mobilenet_v3_large",
+  "init": "imagenet",
+  "seed": 0,
+  "recipe_name": "aug_kd",
+  "class_names": [
+    "surprise",
+    "fear",
+    "disgust",
+    "happiness",
+    "sadness",
+    "anger",
+    "neutral"
+  ],
+  "img_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "recipe": {
+    "epochs": 150,
+    "patience": 30,
+    "batch": 128,
+    "lr": 0.0007,
+    "min_lr_ratio": 0.01,
+    "warmup_epochs": 5,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "amp": true,
+    "aug": "randaugment",
+    "erasing": 0.4,
+    "mix_prob": 0.5,
+    "mixup_alpha": 0.2,
+    "cutmix_alpha": 1.0,
+    "ema": 0.999,
+    "ema_tau": 500,
+    "kd_teachers": [
+      "clipb16_ftgray20_s0",
+      "clipb16_ftgray20_s1",
+      "clipb16_ftgray20_s2"
+    ],
+    "kd_alpha": 0.7,
+    "kd_T": 2.0
+  },
+  "init_info": {
+    "arch": "mobilenet_v3_large",
+    "init": "imagenet"
+  },
+  "data": "rafdb_detcrop_m20_224",
+  "num_train": 11045,
+  "num_val": 1226,
+  "amp_used": true,
+  "amp_fallback_fp32": false,
+  "gray_p_per_class": null,
+  "logit_adjust_tau": 0.0,
+  "train_class_counts": [
+    1161,
+    253,
+    645,
+    4295,
+    1784,
+    635,
+    2272
+  ]
+}

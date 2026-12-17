@@ -1,0 +1,15 @@
+kind,field_1,field_2,field_3,field_4,field_5
+header,Protocol,Target box,Input and decision,If no box qualifies,Scores
+row,Whole image,None,Classify the original image.,No box output,Label
+row,Early crop,Preparation,Crop the annotated face with the early preprocessing.,No box output,Label
+row,One-step,Scoring only,Keep the top detection if its score reaches the cutoff.,Count a miss,"Label, joint"
+row,Matched,Preparation,Save the detection with highest target IoU if IoU ≥ 0.40.,Use the target box,Label
+row,"Matched, flip",Preparation,Average probabilities for the saved crop and its mirror.,As for matched,Label
+row,Ensemble,Preparation,Average member probabilities for each saved crop.,As for matched,Label
+row,"Ensemble, flip",Preparation,"Average views within members, then average members.",As for matched,Label
+row,Automatic,Scoring only,"Rank detections by confidence, area or their product.",Classify the full image,"Label, joint"
+row,With offsets,Scoring only,Shift two log probabilities in the plain automatic ensemble.,As for automatic,Label
+row,Box reference,At inference,Crop the annotation in memory at the selected margin.,No box output,Label
+row,WIDER FACE,Scoring only,Evaluate face detections across the validation set.,Use logged results,Detection mAP
+note,"Label accuracy counts correct classes across all images. Unweighted average recall (UAR) averages the seven class recalls. A joint hit requires a correct label and a selected box with intersection over union (IoU) ≥ 0.50 against the target, before adding the crop margin. Misses remain in the denominator.",,,,
+note,"The matched, flip and ensemble rows use saved crops. The official-box reference is a separate label comparison. Mean average precision (mAP) measures detection across confidence thresholds.",,,,

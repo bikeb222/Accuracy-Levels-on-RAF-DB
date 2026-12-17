@@ -1,0 +1,7 @@
+model,hardware,repetitions,one_face_mean_ms,three_faces_mean_ms,extra_ms,ratio_three_to_one,level
+clipb16_ftgray20_x3,GTX 1660 SUPER,30,72,155,83,2.1527777778,recorded means
+clipb16_kd_s0,GTX 1660 SUPER,30,33,65,32,1.9696969697,recorded means
+clipb16_ft_s2,GTX 1660 SUPER,30,33,66,33,2.0,recorded means
+cnxt22k_kd_s2,GTX 1660 SUPER,30,23,38,15,1.652173913,recorded means
+mnv3l_kd_s2,GTX 1660 SUPER,30,24,34,10,1.4166666667,recorded means
+y11s_s0,GTX 1660 SUPER,30,21,30,9,1.4285714286,recorded means

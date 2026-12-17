@@ -1,0 +1,26 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6,field_7,field_8,field_9
+header,Model,Recipe,Weights,px,Seeds,Acc. %,SD (pp),UAR %,SD (pp)
+row,EfficientFace,Basic,1k,224,1,78.55,—,67.32,—
+row,EfficientFace,Enhanced,1k,224,1,83.02,—,73.42,—
+row,MobileNetV3-S,Basic,1k,224,1,79.47,—,67.23,—
+row,MobileNetV3-S,Enhanced,1k,224,1,81.65,—,70.58,—
+row,MobileNetV3-L,Basic,1k,224,1,81.98,—,73.80,—
+row,MobileNetV3-L,Enhanced,1k,224,3,85.00,0.33,75.15,0.99
+row,EfficientNet-B0,Enhanced,1k,224,1,84.71,—,73.50,—
+row,ResNet-50,Fine-tune,1k,224,3,86.54,0.69,77.58,1.19
+row,ConvNeXt-T,Fine-tune,1k,224,3,87.55,0.68,78.77,0.87
+row,ConvNeXt-T,Fine-tune,22k to 1k,224,3,88.79,0.09,80.91,0.58
+row,ConvNeXt-S,Fine-tune,1k,224,1,88.43,—,79.70,—
+row,ConvNeXt-S,Fine-tune,22k to 1k,224,3,88.66,0.29,81.34,0.64
+row,ConvNeXt-B,Fine-tune,22k to 1k,224,3,89.45,0.44,82.83,0.34
+row,ConvNeXt-T,Fine-tune,22k to 1k,320,2,88.93,0.12,81.96,0.23
+row,ViT-B/16,Fine-tune,CLIP,224,3,90.15,0.72,82.56,0.76
+section,"ConvNeXt-T, 22k to 1k   /   Correct labels after resizing the same saved crops",,,,,,,,
+header,Split,Seed,224 px,320 px,Change,Change (pp),,,
+row,Validation,0,"1,068","1,081",+13,+1.06,,,
+row,Validation,1,"1,065","1,065",0,0.00,,,
+row,Test,0,"2,726","2,726",0,0.00,,,
+row,Test,1,"2,725","2,731",+6,+0.20,,,
+note,"Accuracy and unweighted average recall (UAR) use 3,068 matched test crops. Means weight seeds equally. Sample standard deviations (SD) are in percentage points (pp). A dash means only seed 0 was available.",,,,,,,,
+note,"Weights identify ImageNet-1k, ImageNet-22k tuned on 1k, or CLIP. Enhanced training changed augmentation, averaging and schedule together. The 320 px runs enlarged saved 224 px crops. Validation used 1,226 images.",,,,,,,,
+note,"Among the three plain CLIP runs, seed 2 led on validation (89.15%) and reached 90.87% on test. T10 lists its result separately from the ensemble.",,,,,,,,

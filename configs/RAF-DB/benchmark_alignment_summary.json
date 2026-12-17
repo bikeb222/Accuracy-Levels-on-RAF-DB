@@ -1,0 +1,15 @@
+{
+    "benchmark_mode":  "test_only",
+    "counts":  {
+                   "cls_original_test":  3068,
+                   "cls_face_test":  3068,
+                   "detection_official_test":  3068,
+                   "detection_widerface_test":  3068
+               },
+    "exact_name_alignment":  {
+                                 "cls_original_vs_cls_face":  true,
+                                 "cls_original_vs_detection_official":  true,
+                                 "cls_original_vs_detection_widerface":  true,
+                                 "all_four_aligned":  true
+                             }
+}

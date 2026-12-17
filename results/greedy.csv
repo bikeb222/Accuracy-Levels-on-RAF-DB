@@ -1,0 +1,9 @@
+flip,round,pool_size,candidate,acc_pct,uar_pct,ties,accepted,members_before
+0,1,57,clipb16_kd_s0,90.5383360522,82.3342438814,1,1,
+0,2,57,clipb16_ftgray20_s2,90.5383360522,83.3375853167,1,1,clipb16_kd_s0
+0,3,57,cnxt22k_augft320_s0,91.0277324633,83.4024620392,1,1,clipb16_kd_s0|clipb16_ftgray20_s2
+0,4,57,clipb16_ftla_s2,91.5171288744,83.7910401306,1,1,clipb16_kd_s0|clipb16_ftgray20_s2|cnxt22k_augft320_s0
+0,5,57,r50_augft_s0,91.5171288744,83.7586309405,1,0,clipb16_kd_s0|clipb16_ftgray20_s2|cnxt22k_augft320_s0|clipb16_ftla_s2
+1,1,57,clipb16_kd_s0,90.3752039152,82.3239966536,1,1,
+1,2,57,clipb16_ft_s1,90.7830342577,83.093939412,1,1,clipb16_kd_s0
+1,3,57,clipb16_ft_s0,90.7830342577,82.5527539456,1,0,clipb16_kd_s0|clipb16_ft_s1

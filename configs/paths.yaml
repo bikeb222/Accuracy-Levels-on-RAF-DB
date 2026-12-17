@@ -1,0 +1,21 @@
+# 整理包统一路径配置。换机器 / 换 Colab 时只改这里。
+# 相对路径相对于 yolo_root 解析；绝对路径原样使用。
+# 读取方式: from rafdb_protocol import load_paths; paths = load_paths()
+
+yolo_root: .
+
+# RAF-DB 原始数据（官方发布内容解压后的目录）
+rafdb_root: dataset/RAF-DB
+rafdb_original_images: dataset/RAF-DB/Image/original
+rafdb_aligned_images: dataset/RAF-DB/Image/aligned
+rafdb_label_file: dataset/RAF-DB/EmoLabel/list_patition_label.txt
+rafdb_bbox_dir: dataset/RAF-DB/Annotation/boundingbox
+
+# 统一 benchmark（test-only, 3068 张）
+rafdb_benchmark_root: dataset/RAF-DB/Benchmark/dataset
+
+# WiderFace YOLO 格式数据
+widerface_root: wider_face/datasets
+
+# 本地 Ultralytics 源码（仅 WiderFace 训练脚本使用）
+ultralytics_local_src: ultralytics-8.3.241

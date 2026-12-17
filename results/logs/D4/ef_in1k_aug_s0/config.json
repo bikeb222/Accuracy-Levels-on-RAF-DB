@@ -1,0 +1,61 @@
+{
+  "arch": "efficientface",
+  "init": "imagenet",
+  "seed": 0,
+  "recipe_name": "aug",
+  "class_names": [
+    "surprise",
+    "fear",
+    "disgust",
+    "happiness",
+    "sadness",
+    "anger",
+    "neutral"
+  ],
+  "img_size": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "recipe": {
+    "epochs": 150,
+    "patience": 30,
+    "batch": 128,
+    "lr": 0.0007,
+    "min_lr_ratio": 0.01,
+    "warmup_epochs": 5,
+    "weight_decay": 0.05,
+    "label_smoothing": 0.1,
+    "amp": true,
+    "aug": "randaugment",
+    "erasing": 0.4,
+    "mix_prob": 0.5,
+    "mixup_alpha": 0.2,
+    "cutmix_alpha": 1.0,
+    "ema": 0.999,
+    "ema_tau": 500
+  },
+  "init_info": {
+    "arch": "efficientface",
+    "init": "imagenet",
+    "loaded": 324,
+    "model_tensors": 348,
+    "not_loaded": [
+      "conv1",
+      "local",
+      "modulator.channel_att.gate_c",
+      "modulator.spatial_att.gate_s",
+      "stage2.0.branch1",
+      "stage2.0.branch2"
+    ]
+  },
+  "data": "rafdb_detcrop_m20_224",
+  "num_train": 11045,
+  "num_val": 1226
+}

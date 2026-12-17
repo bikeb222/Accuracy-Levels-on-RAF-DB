@@ -1,0 +1,6 @@
+path: ./wider_face/datasets
+train: images/train
+val: images/val
+
+names:
+  0: face

@@ -1,0 +1,25 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6,field_7,field_8,field_9,field_10
+section,Matched crops   /   Three-member ensembles without flips,,,,,,,,,
+header,CLIP,Target,n,TP,FP,Prec. %,Recall %,Top error (n),Acc. %,UAR %
+row,Plain,Fear,74,44,4,91.67,59.46,Surprise (16),91.92,84.48
+row,Plain,Disgust,160,113,28,80.14,70.62,Neutral (16),91.92,84.48
+row,Gray20,Fear,74,46,7,86.79,62.16,Surprise (11),91.75,84.81
+row,Gray20,Disgust,160,111,20,84.73,69.38,Neutral (18),91.75,84.81
+row,Class gray,Fear,74,46,9,83.64,62.16,Surprise (15),92.50,85.24
+row,Class gray,Disgust,160,114,21,84.44,71.25,Neutral (17),92.50,85.24
+row,Prior,Fear,74,52,22,70.27,70.27,Surprise (11),91.20,86.05
+row,Prior,Disgust,160,115,38,75.16,71.88,Neutral (17),91.20,86.05
+section,"Automatic selection   /   Plain ensemble, both offsets and single student",,,,,,,,,
+header,CLIP,Target,n,TP,FP,Prec. %,Recall %,Top error (n),Acc. %,UAR %
+row,Plain,Fear,74,44,4,91.67,59.46,Surprise (16),91.26,83.69
+row,Plain,Disgust,160,112,32,77.78,70.00,Neutral (17),91.26,83.69
+row,Offsets,Fear,74,62,46,57.41,83.78,Surprise (8),91.00,86.98
+row,Offsets,Disgust,160,128,54,70.33,80.00,Neutral (10),91.00,86.98
+row,Student s0,Fear,74,47,8,85.45,63.51,Surprise (12),91.66,84.67
+row,Student s0,Disgust,160,113,26,81.29,70.62,Neutral (16),91.66,84.67
+section,Correct labels by true class   /   Automatic offsets minus plain ensemble,,,,,,,,,
+header,Surprise,Fear,Disgust,Happiness,Sadness,Anger,Neutral,All,,
+row,−7,+18,+16,−7,−11,−8,−9,−8,,
+note,"Support (n) counts true targets. TP and FP count true and false positives. Precision divides TP by all calls of the class. Recall divides TP by n. Accuracy and unweighted average recall (UAR) cover all seven classes on the same 3,068 test images.",,,,,,,,,
+note,Gray20 converts training inputs with probability 0.20. Class gray varies that probability by class. Prior adds log priors during training. Class gray reached 89.40% accuracy on validation. The student uses knowledge distillation.,,,,,,,,,
+note,"Of 169 offset pairs tested on the automatic plain ensemble, 43 preserved or improved validation accuracy. The selected pair (+2.25 fear, +0.75 disgust) recurred in 92 of 1,000 validation resamples. The other five classes lost 42 correct labels in total.",,,,,,,,,

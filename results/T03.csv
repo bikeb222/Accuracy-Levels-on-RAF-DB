@@ -1,0 +1,12 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6
+header,ID,Task,Runs,Matched,Seeds,Records included
+row,D1,Direct classification,4,0,"0, 42",Two YOLO models and two successive EfficientFace stages.
+row,D2,One-step detection,9,0,"0, 1, 2","Six backbone runs, two references and one excluded run."
+row,D3,Detection and crops,19,12,"0, 1, 2",Seven WIDER FACE logs and 12 classifiers on RAF-DB.
+row,D4,Recipes and scale,24,24,"0, 1, 2","Lightweight models, ResNet and ConvNeXt. Two seeds at 320 px."
+row,D5,Visual transfer,3,3,"0, 1, 2",Three plain CLIP ViT-B/16 runs.
+row,D6,Class balance,9,9,"0, 1, 2",Two grayscale recipes and one adjustment for class priors.
+row,D7,Distillation,9,9,"0, 1, 2",Three student families trained with the same three teachers.
+total,All,Training records,77,57,"0, 1, 2, 42",Distinct checkpoint hashes
+note,Matched counts classifiers trained on saved target-assisted crops. Seeds list the seed values used in each direction. Individual configurations may have fewer seeds. The two EfficientFace stages both used seed 42.,,,,,
+note,"The D2 run with oversized boxes contributes to the training count only. Corrections to label names, input sweeps, selection grids, offsets and post-training ensembles add no training records. The archive contains 190 validation and 207 test evaluations.",,,,,

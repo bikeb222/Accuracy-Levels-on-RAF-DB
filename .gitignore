@@ -1,4 +1,4 @@
-# Publish only typesetting sources and documentation.
+# Explicitly allow source files, documentation and selected aggregate results.
 *
 !/.gitignore
 !/README.md
@@ -14,3 +14,39 @@
 !/latex/tables/*.tex
 !/latex/figures/
 !/latex/figures/*.pdf
+!/requirements.txt
+!/scripts/
+!/scripts/**/
+!/scripts/**/*.py
+!/scripts/**/*.ipynb
+!/scripts/**/*.ps1
+!/scripts/**/*.sh
+!/scripts/**/README.md
+!/scripts/**/requirements.txt
+!/scripts/RAF-DB/EfficientFace/configs/*.json
+!/configs/
+!/configs/**/
+!/configs/**/*.yaml
+!/configs/**/*.json
+!/results/
+!/results/README.md
+!/results/*.csv
+!/results/logs/
+!/results/logs/**/
+!/results/logs/**/history.csv
+!/results/logs/**/history.json
+!/results/logs/**/config.json
+!/results/logs/**/config.yaml
+!/benchmark_results/
+!/benchmark_results/**/
+!/benchmark_results/**/*table*.md
+!/benchmark_results/**/onnx_classifiers.md
+!/benchmark_results/RAF-DB/legacy_scheme_comparison/run_scheme_comparison.py
+**/.ipynb_checkpoints/
+**/__pycache__/
+**/predictions/
+**/weights/
+**/models/
+**/dataset/
+**/datasets/
+**/runs/

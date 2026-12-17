@@ -1,0 +1,22 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6,field_7,field_8,field_9
+header,Classifier and input,Saved epoch,Train px,Test px,Request,File,Correct,Acc. %,UAR %
+row,"YOLOv8n, whole",157,640,224,Size only,Unique,723,23.57,25.89
+row,"YOLOv8n, whole",157,640,256,Size only,Unique,913,29.76,32.17
+row,"YOLOv8n, whole",157,640,320,Size only,Unique,"1,581",51.53,49.18
+row,"YOLOv8n, whole",157,640,384,Size only,Unique,"2,202",71.77,63.53
+row,"YOLOv8n, whole",157,640,448,Size only,Unique,"2,442",79.60,71.11
+row,"YOLOv8n, whole",157,640,512,Size only,Unique,"2,597",84.65,76.63
+row,"YOLOv8n, whole",157,640,640,Size only,Unique,"2,669",86.99,79.18
+row,"YOLOv8n, crop",168,100,100,Augment off,A,"2,539",82.76,72.74
+row,"YOLOv8n, crop",168,100,100,Augment on,A,"2,539",82.76,72.74
+row,"YOLOv8n, crop",168,100,128,Augment off,A,"2,539",82.76,72.74
+row,"YOLOv8n, crop",168,100,128,Augment on,A,"2,539",82.76,72.74
+row,"YOLOv8n, crop",168,100,160,Augment off,B,"2,593",84.52,74.12
+row,"YOLOv8n, crop",168,100,160,Augment on,B,"2,593",84.52,74.12
+row,"EfficientFace, initial",29,224,224,Flip off,Unique,"2,056",67.01,61.45
+row,"EfficientFace, initial",29,224,224,Flip on,Unique,"2,119",69.07,63.59
+row,"EfficientFace, continued",19,224,224,Flip off,Unique,"2,115",68.94,58.93
+row,"EfficientFace, continued",19,224,224,Flip on,Unique,"2,192",71.45,60.33
+note,Train and test give requested sizes. The crop model requested 100 px during training. Its checkpoint records both input and resize as 128 px. Saved epochs refer to each training stage separately.,,,,,,,,
+note,Each letter identifies byte-identical prediction files. The archive cannot confirm which transforms ran. EfficientFace used official crops and averaged logits across both views when flips were enabled.,,,,,,,,
+note,"All 17 requests reused the same 3,068 test images. Accuracy (Acc.) weights images equally and unweighted average recall (UAR) weights classes equally. The sweep was exploratory.",,,,,,,,

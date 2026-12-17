@@ -1,0 +1,12 @@
+# RAF-DB training and evaluation. See scripts/README.md for WIDER FACE.
+ultralytics==8.4.13
+torch>=2.4.0
+torchvision>=0.19.0
+pillow>=10.0.0
+pyyaml>=6.0.0
+numpy
+opencv-python
+tqdm
+# Optional ONNX export and verification
+onnx
+onnxruntime

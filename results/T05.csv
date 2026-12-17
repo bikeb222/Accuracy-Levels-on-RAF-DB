@@ -1,0 +1,18 @@
+kind,field_1,field_2,field_3,field_4,field_5,field_6,field_7,field_8,field_9,field_10,field_11,field_12
+header,Init.,Seed,Strides,Epoch,M,GFLOPs,Miss,Label n,Acc. %,UAR %,Joint n,Joint %
+row,Backbone,0,8/16/32,57,3.01,8.09,4,"2,565",83.60,73.69,"2,556",83.31
+row,Backbone,1,8/16/32,57,3.01,8.09,7,"2,596",84.62,74.56,"2,590",84.42
+row,Backbone,2,8/16/32,69,3.01,8.09,6,"2,591",84.45,75.34,"2,585",84.26
+row,Backbone,0,4/8/16/32,65,3.17,14.98,10,"2,588",84.35,74.62,"2,582",84.16
+row,Backbone,1,4/8/16/32,60,3.17,14.98,6,"2,575",83.93,73.41,"2,567",83.67
+row,Backbone,2,4/8/16/32,71,3.17,14.98,4,"2,610",85.07,75.90,"2,604",84.88
+row,Full,0,8/16/32,51,3.01,8.09,3,"2,613",85.17,75.42,"2,608",85.01
+row,Legacy,0,8/16/32,82,3.01,8.09,2,"2,546",82.99,72.97,"2,535",82.63
+section,"Paired label accuracy   /   P2 minus standard, backbone initialization only",,,,,,,,,,,
+header,Split,Images,Pairs,Mean (pp),SD (pp),Improved,Declined,,,,,
+row,Validation,"1,226",3,−1.41,0.95,0,3,,,,,
+row,Test,"3,068",3,+0.23,0.79,2,1,,,,,
+note,"All eight YOLOv8n models used 640 px inputs. The confidence cutoffs 0.001, 0.01, 0.05, 0.10 and 0.25 tied on validation accuracy and unweighted average recall (UAR). Each model used the largest tied cutoff, 0.25. Accuracy fell at 0.50.",,,,,,,,,,,
+note,"Test scores include misses among 3,068 images. A joint hit requires a correct label and box IoU ≥ 0.50. M gives millions of parameters. GFLOPs estimate computation. SD is the sample standard deviation across paired seeds in percentage points (pp).",,,,,,,,,,,
+note,"P2 adds stride 4. Backbone runs share 162 initial tensors. Full used compatible pretrained weights. Epoch gives the checkpoint selected by mAP50–95. For standard seed 2 this was 69, while the weighted summary picked 68.",,,,,,,,,,,
+note,"Legacy resumed a pretrained model and uses corrected label names. Its earlier rectangular evaluation gave 2,539 correct labels. The ninth training run used oversized boxes and was excluded from scoring.",,,,,,,,,,,

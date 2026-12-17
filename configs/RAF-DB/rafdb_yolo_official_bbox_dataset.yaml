@@ -1,0 +1,13 @@
+path: ./dataset/RAF-DB/Benchmark/dataset/detection/rafdb_yolo_official_bbox
+val: test.txt
+test: test.txt
+
+nc: 7
+names:
+  0: surprise
+  1: fear
+  2: disgust
+  3: happiness
+  4: sadness
+  5: anger
+  6: neutral
